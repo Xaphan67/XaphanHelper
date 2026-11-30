@@ -370,6 +370,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
             list.Add(new Thanks(padding, spacing, "Custom Tilesets and Graphics",
                 "AM2R",
                 "Flagpole1up",
+                "Floracat",
                 "Klyaksun",
                 "Little Water Studio",
                 "Meowsmith",
@@ -382,6 +383,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                     "\"Ancient Power\"",
                     "\"Flooded Complex\"",
                     "\"Genesis\"",
+                    "\"Hydro Station\"",
                     "\"Initial Descent\"",
                     "\"Power Plant\"",
                     "\"The Tower\"",
@@ -395,6 +397,8 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                     "\"Path of Ruin\" by Darkesword"),
                 new MultiCredit.Section("Other Tracks",
                     "\"Arrival on Crateria (Remastered/Cover)\" by Maned Wolf",
+                    "\"Brinstar (Chiptune) Remix [Metroid/Zero Mission]\" by Caio2860",
+                    "\"Super Metroid - Mysterious Statue Chamber [Restored]\" by Jammin' Sam Miller",
                     "\"Chozo Laboratory - Remix Cover\" by Vetom",
                     "\"Chozo Ruins - Metroid Prime Remix\" by ArizonaPlus Music",
                     "\"Crateria - First Landing\" by Aaron Talbert",
@@ -403,6 +407,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                     "\"Lower Maridia (Super Metroid - Remix)\" by Daibu the Man",
                     "\"Metroid Dread [RE-IMAGINED]: Dairon\" by Arcade Redux",
                     "\"Metroid Fusion - Environmental Mystery (Korg Minilogue Cover)\" by Andrew Wukusick",
+                    "\"Minitroid Tech Demo - Credits Theme\" by Tokisom",
                     "\"Red Streaming Rivers\" by Caluctor",
                     "\"Ridley [Fusion Remix]\" by Achiro`s Game Fusion Remixes",
                     "\"Sector 1 [SRX] (Arranged) - Metroid Fusion\" by Gencoil",
@@ -414,6 +419,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                     "\"New Strong Resistance\" by Caluctor")));
             list.Add(new Thanks(padding, spacing, "Playtesters",
                 "Alex Tholen",
+                "Butcherberries",
                 "Iamdadbod",
                 "lennygold",
                 "Spekio",
@@ -463,7 +469,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
             {
                 height -= 280f;
             }
-            AutoScrollSpeedMultiplier = fromTitleScreen ? 0.81f : 1.05f;
+            AutoScrollSpeedMultiplier = fromTitleScreen ? 0.86f : 1.11f;
         }
 
         public void Update()
