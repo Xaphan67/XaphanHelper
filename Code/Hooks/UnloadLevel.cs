@@ -25,7 +25,7 @@ namespace Celeste.Mod.XaphanHelper.Hooks
             }
             if (self.Session.Area.LevelSet != "Celeste" && (player == null || player.Dead) || (drone != null && drone.dead))
             {
-                if ((self.Tracker.GetEntities<FlagDashSwitch>().Count > 0 || self.Tracker.GetEntities<Detonator>().Count > 0 || self.Tracker.GetEntities<BombSwitch>().Count > 0 || self.Tracker.GetEntities<WaterWheel>().Count > 0 || self.Tracker.GetEntity<LightManager>() != null) && !self.Session.GrabbedGolden)
+                if ((self.Tracker.GetEntities<FlagDashSwitch>().Count > 0 || self.Tracker.GetEntities<DroneSwitch>().Count > 0 || self.Tracker.GetEntities<Detonator>().Count > 0 || self.Tracker.GetEntities<BombSwitch>().Count > 0 || self.Tracker.GetEntities<WaterWheel>().Count > 0 || self.Tracker.GetEntity<LightManager>() != null) && !self.Session.GrabbedGolden)
                 {
                     int chapterIndex = self.Session.Area.ChapterIndex;
                     foreach (FlagDashSwitch flagSwitch in self.Tracker.GetEntities<FlagDashSwitch>())
@@ -35,6 +35,15 @@ namespace Celeste.Mod.XaphanHelper.Hooks
                         if (!flagSwitch.persistent && !flagSwitch.FlagRegiseredInSaveData() && flagSwitch.startSpawnPoint == self.Session.RespawnPoint)
                         {
                             self.Session.SetFlag(flagSwitch.flag, flagSwitch.flagState);
+                        }
+                    }
+                    foreach (DroneSwitch droneSwitch in self.Tracker.GetEntities<DroneSwitch>())
+                    {
+                        self.Session.SetFlag("Ch" + chapterIndex + "_" + droneSwitch.flag + "_true", false);
+                        self.Session.SetFlag("Ch" + chapterIndex + "_" + droneSwitch.flag + "_false", false);
+                        if ((!droneSwitch.onlyOnce || (droneSwitch.onlyOnce && droneSwitch.resetOnDeath)) && !droneSwitch.FlagRegiseredInSaveData() && droneSwitch.startSpawnPoint == self.Session.RespawnPoint)
+                        {
+                            self.Session.SetFlag(droneSwitch.flag, droneSwitch.flagState);
                         }
                     }
                     foreach (Detonator detonator in self.Tracker.GetEntities<Detonator>())
@@ -57,7 +66,6 @@ namespace Celeste.Mod.XaphanHelper.Hooks
                     {
                         if (waterWheel.resetOnDeath && !string.IsNullOrEmpty(waterWheel.noResetOnDeathFlag) && !self.Session.GetFlag(waterWheel.noResetOnDeathFlag))
                         {
-                            Logger.Log(LogLevel.Info, "XH", "Unset flag " + waterWheel.flag);
                             self.Session.SetFlag(waterWheel.flag, false);
                         }
                     }
