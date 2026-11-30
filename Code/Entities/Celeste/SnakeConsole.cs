@@ -884,7 +884,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
             // Main Game
             if (game.CurrentStatus == SnakeGame.Status.Playing)
             {
-                TickTime = 0.85f - game.InternalLevel * 0.1f;
+                TickTime = 0.57f - game.InternalLevel * 0.06f;
 
                 // Register player direction input
                 if (Input.MenuUp.Pressed && game.direction != new Point(0, 1))
