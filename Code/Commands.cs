@@ -225,7 +225,6 @@ namespace Celeste.Mod.XaphanHelper
                             {
                                 XaphanModule.Instance.UpgradeHandlers[upgrade].SetValue(1);
                             }
-                            Logger.Log(LogLevel.Info, "XH", "Test - Give upgrade : " + upgrade.ToString());
                             level.Session.SetFlag("Upgrade_" + upgrade.ToString(), true);
                             if (!XaphanModule.ModSaveData.SavedFlags.Contains(prefix + "_Upgrade_" + upgrade.ToString()))
                             {
