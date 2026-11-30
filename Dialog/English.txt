@@ -207,9 +207,9 @@
 
 #Bindings
 	ModOptions_XaphanModule_OpenMap= Open Map / Status Screen
-	ModOptions_XaphanModule_SelectItem= Select Equiped Ability (Hold)
-	ModOptions_XaphanModule_UseBagItemSlot= Use Equiped Ability in Bag Slot
-	ModOptions_XaphanModule_UseMiscItemSlot= Use Equiped Ability in Misc Slot
+	ModOptions_XaphanModule_SelectItem= Select Equipped Ability (Hold)
+	ModOptions_XaphanModule_UseBagItemSlot= Use Equipped Ability in Bag Slot
+	ModOptions_XaphanModule_UseMiscItemSlot= Use Equipped Ability in Misc Slot
 	ModOptions_XaphanModule_MapScreenShowMapOrWorldMap= Map Screen - Switch between Area Map and World Map
 	ModOptions_XaphanModule_MapScreenDisplayOptions= Map Screen - Customise Display Options
 	ModOptions_XaphanModule_MapScreenPlaceMarker= Map Screen - Place Marker
