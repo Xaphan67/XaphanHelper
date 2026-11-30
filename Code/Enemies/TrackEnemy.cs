@@ -123,6 +123,10 @@ namespace Celeste.Mod.XaphanHelper.Enemies
                 {
                     OnTrackEnd();
                 }
+                if (Percent == 1f && End == Nodes[Nodes.Length - 1] + Offset)
+                {
+                    OnLastNode();
+                }
             }
         }
 
@@ -135,6 +139,10 @@ namespace Celeste.Mod.XaphanHelper.Enemies
         }
 
         public virtual void OnTrackNode()
+        {
+        }
+
+        public virtual void OnLastNode()
         {
         }
     }

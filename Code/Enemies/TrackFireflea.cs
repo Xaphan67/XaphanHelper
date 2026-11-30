@@ -17,6 +17,8 @@ namespace Celeste.Mod.XaphanHelper.Enemies
 
         private Sprite Body;
 
+        private Sprite Bodylast;
+
         private Sprite Outline;
 
         public VertexLight Light;
@@ -63,6 +65,20 @@ namespace Celeste.Mod.XaphanHelper.Enemies
             Body.Play("body");
             Body.CenterOrigin();
             sprites.Add(Body);
+            Bodylast = new Sprite(GFX.Game, "enemies/Xaphan/Fireflea/");
+            Bodylast.AddLoop("bodyLast", "bodyLast", 0.04f);
+            Bodylast.Play("bodyLast");
+            Bodylast.CenterOrigin();
+            if (MaxBounces == 1)
+            {
+                Bodylast.SetAnimationFrame(Body.CurrentAnimationFrame);
+                SetSpriteAlpha(Bodylast, 1f);
+            }
+            else
+            {
+                SetSpriteAlpha(Bodylast, 0f);
+            }
+            sprites.Add(Bodylast);
             Outline = new Sprite(GFX.Game, "enemies/Xaphan/Fireflea/");
             Outline.AddLoop("outline", "outline", 0f);
             Outline.Play("outline");
@@ -152,6 +168,10 @@ namespace Celeste.Mod.XaphanHelper.Enemies
             else
             {
                 Audio.Play(HitSound, Center);
+                if (Bounced == MaxBounces - 1 && MaxBounces > 0)
+                {
+                    Add(new Coroutine(FadeToLast(0.35f)));
+                }
             }
             if (StopRoutine.Active)
             {
@@ -188,6 +208,26 @@ namespace Celeste.Mod.XaphanHelper.Enemies
         public override void OnTrackNode()
         {
             alpha = outlineAlpha = 0f;
+        }
+
+        public override void OnLastNode()
+        {
+            if (DieOnBounceAtLastNode)
+            {
+                Add(new Coroutine(FadeToLast(0.35f)));
+            }
+        }
+
+        private IEnumerator FadeToLast(float duration)
+        {
+            Bodylast.SetAnimationFrame(Body.CurrentAnimationFrame);
+            for (float i = 0f; i < 1f; i += Engine.DeltaTime / duration)
+            {
+                float eased = Ease.Linear(i);
+                SetSpriteAlpha(Bodylast, eased);
+                yield return null;
+            }
+            SetSpriteAlpha(Bodylast, 1f);
         }
 
         public override void Render()

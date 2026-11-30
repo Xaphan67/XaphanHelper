@@ -6,6 +6,7 @@ using Celeste.Mod.XaphanHelper.Entities;
 using Celeste.Mod.XaphanHelper.Managers;
 using Celeste.Mod.XaphanHelper.UI_Elements;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics.PackedVector;
 using Monocle;
 
 namespace Celeste.Mod.XaphanHelper.Enemies
@@ -28,6 +29,8 @@ namespace Celeste.Mod.XaphanHelper.Enemies
         private PlayerBlocker playerBlocker;
 
         public List<Sprite> sprites = new();
+
+        private Dictionary<Sprite, float> spriteAlphas = new();
 
         public PlayerCollider pc;
 
@@ -310,6 +313,16 @@ namespace Celeste.Mod.XaphanHelper.Enemies
             RemoveSelf();
         }
 
+        public float GetSpriteAlpha(Sprite sprite)
+        {
+            return spriteAlphas.TryGetValue(sprite, out float alpha) ? alpha : 1f;
+        }
+
+        public void SetSpriteAlpha(Sprite sprite, float alpha)
+        {
+            spriteAlphas[sprite] = Calc.Clamp(alpha, 0f, 1f);
+        }
+
         public override void Render()
         {
             base.Render();
@@ -317,20 +330,15 @@ namespace Celeste.Mod.XaphanHelper.Enemies
             {
                 foreach (Sprite sprite in sprites)
                 {
-                    sprite.DrawOutline();
-                }
-                foreach (Sprite sprite in sprites)
-                {
-                    sprite.Render();
                     if (Freezed)
                     {
                         if (Flashing)
                         {
-                            sprite.Color = Calc.HexToColor("A4F9F9");
+                            sprite.Color = Calc.HexToColor("A4F9F9") * GetSpriteAlpha(sprite);
                         }
                         else
                         {
-                            sprite.Color = Calc.HexToColor("60DCF8");
+                            sprite.Color = Calc.HexToColor("60DCF8") * GetSpriteAlpha(sprite);
                         }
 
                     }
@@ -338,12 +346,22 @@ namespace Celeste.Mod.XaphanHelper.Enemies
                     {
                         if (Flashing)
                         {
-                            sprite.Color = Color.Red;
+                            sprite.Color = Color.Red * GetSpriteAlpha(sprite);
                         }
                         else
                         {
-                            sprite.Color = Color.White;
+                            sprite.Color = Color.White * GetSpriteAlpha(sprite);
                         }
+                    }
+                }
+                foreach (Sprite sprite in sprites)
+                {
+                    sprite.DrawOutline(Color.Black * GetSpriteAlpha(sprite));
+                }
+                foreach (Sprite sprite in sprites)
+                {
+                    if (GetSpriteAlpha(sprite) > 0f) {
+                        sprite.Render();
                     }
                 }
             }

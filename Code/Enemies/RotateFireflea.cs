@@ -13,6 +13,8 @@ namespace Celeste.Mod.XaphanHelper.Enemies
 
         private Sprite Body;
 
+        private Sprite Bodylast;
+
         public VertexLight Light;
 
         private bool PlayerBounced;
@@ -43,6 +45,20 @@ namespace Celeste.Mod.XaphanHelper.Enemies
             Body.Play("body");
             Body.CenterOrigin();
             sprites.Add(Body);
+            Bodylast = new Sprite(GFX.Game, "enemies/Xaphan/Fireflea/");
+            Bodylast.AddLoop("bodyLast", "bodyLast", 0.04f);
+            Bodylast.Play("bodyLast");
+            Bodylast.CenterOrigin();
+            if (MaxBounces == 1)
+            {
+                Bodylast.SetAnimationFrame(Body.CurrentAnimationFrame);
+                SetSpriteAlpha(Bodylast, 1f);
+            }
+            else
+            {
+                SetSpriteAlpha(Bodylast, 0f);
+            }
+            sprites.Add(Bodylast);
             foreach (Sprite sprite in sprites)
             {
                 Add(sprite);
@@ -109,6 +125,10 @@ namespace Celeste.Mod.XaphanHelper.Enemies
             else
             {
                 Audio.Play(HitSound, Center);
+                if (Bounced == MaxBounces - 1 && MaxBounces > 0)
+                {
+                    Add(new Coroutine(FadeToLast(0.35f)));
+                }
             }
             if (StopRoutine.Active)
             {
@@ -124,6 +144,18 @@ namespace Celeste.Mod.XaphanHelper.Enemies
             Moving = false;
             yield return 0.35f;
             Moving = true;
+        }
+
+        private IEnumerator FadeToLast(float duration)
+        {
+            Bodylast.SetAnimationFrame(Body.CurrentAnimationFrame);
+            for (float i = 0f; i < 1f; i += Engine.DeltaTime / duration)
+            {
+                float eased = Ease.Linear(i);
+                SetSpriteAlpha(Bodylast, eased);
+                yield return null;
+            }
+            SetSpriteAlpha(Bodylast, 1f);
         }
     }
 }
