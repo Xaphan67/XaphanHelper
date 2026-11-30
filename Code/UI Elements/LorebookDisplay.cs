@@ -384,7 +384,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                                 }
                                 else
                                 {
-                                    text = Dialog.Get(display.Text[CurrentPage].Trim()).Replace("{n}", "");
+                                    text = Dialog.Get(display.Text[CurrentPage].Trim()).Replace("{n}", " ");
                                 }
                                 Text = FancyText.Parse(text, 1390, 5);
                                 if (display.Code)
