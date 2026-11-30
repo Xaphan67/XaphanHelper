@@ -108,26 +108,32 @@ public static class PortraitOverlays
                 return;
             }
 
-            MTexture texture = sprite.Texture;
-            if (texture.AtlasPath == null)
+            /* Tint the portrait if needed (and if there is one displayed to begin with) */
+            MTexture texture = null;
+            if (sprite.Texture != null)
             {
-                return;
-            }
-            Hair = GFX.Portraits.Has(texture.AtlasPath + "_hair") ? GFX.Portraits[texture.AtlasPath + "_hair"] : null;
-            Jacket = GFX.Portraits.Has(texture.AtlasPath + "_jacket") ? GFX.Portraits[texture.AtlasPath + "_jacket"] : null;
-            if (Hair == null && Jacket == null)
-            {
-                return;
-            }
+                texture = sprite.Texture;
 
-            /* Draw the overlays only if necessary */
-            if (Hair != null && GetHairTint(level) is Color hairTint)
-            {
-                Hair.Draw(sprite.RenderPosition, sprite.Origin, hairTint, sprite.Scale, sprite.Rotation, sprite.Effects);
-            }
-            if (Jacket != null && GetJacketTint(level) is Color jacketTint)
-            {
-                Jacket.Draw(sprite.RenderPosition, sprite.Origin, jacketTint, sprite.Scale, sprite.Rotation, sprite.Effects);
+                if (texture.AtlasPath == null)
+                {
+                    return;
+                }
+                Hair = GFX.Portraits.Has(texture.AtlasPath + "_hair") ? GFX.Portraits[texture.AtlasPath + "_hair"] : null;
+                Jacket = GFX.Portraits.Has(texture.AtlasPath + "_jacket") ? GFX.Portraits[texture.AtlasPath + "_jacket"] : null;
+                if (Hair == null && Jacket == null)
+                {
+                    return;
+                }
+
+                /* Draw the overlays only if necessary */
+                if (Hair != null && GetHairTint(level) is Color hairTint)
+                {
+                    Hair.Draw(sprite.RenderPosition, sprite.Origin, hairTint, sprite.Scale, sprite.Rotation, sprite.Effects);
+                }
+                if (Jacket != null && GetJacketTint(level) is Color jacketTint)
+                {
+                    Jacket.Draw(sprite.RenderPosition, sprite.Origin, jacketTint, sprite.Scale, sprite.Rotation, sprite.Effects);
+                }
             }
         }
     }
