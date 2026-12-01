@@ -499,6 +499,21 @@ namespace Celeste.Mod.XaphanHelper
                         level.Session.DoNotLoad.Remove(new EntityID("D-13", 5176));
                     }
                 }
+
+                //... Update save from 3.0.4 to 3.1
+                if (XaphanModule.SoCMVersion >= new Version(3, 1, 0) && XaphanModule.ModSaveData.SoCMVer != "3.1.0")
+                {
+                    if (SaveData.Instance.Areas_Safe[SaveData.Instance.LevelSetStats.AreaOffset].Modes[0].Strawberries.Contains(new EntityID("A-12", 311)))
+                    {
+                        SaveData.Instance.Areas_Safe[SaveData.Instance.LevelSetStats.AreaOffset].Modes[0].Strawberries.Remove(new EntityID("A-12", 311));
+                        AreaModeStats areaModeStats = SaveData.Instance.Areas_Safe[SaveData.Instance.LevelSetStats.AreaOffset].Modes[0];
+                        areaModeStats.Strawberries.Remove(new EntityID("A-12", 311));
+                        areaModeStats.TotalStrawberries--;
+                        SaveData.Instance.TotalStrawberries_Safe--;
+                        level.Session.DoNotLoad.Remove(new EntityID("A-12", 311));
+                        XaphanModule.ModSaveData.SavedFlags.Remove("Xaphan/0_GoldenStrawberryGet");
+                    }
+                }
             }
             XaphanModule.ModSaveData.SoCMVer = XaphanModule.SoCMVersion.Major + "." + XaphanModule.SoCMVersion.Minor + "." + XaphanModule.SoCMVersion.Build;
         }
