@@ -96,7 +96,7 @@ namespace Celeste.Mod.XaphanHelper.Upgrades
 
         public bool Active(Level level)
         {
-            return XaphanModule.ModSettings.LightningDash && !XaphanModule.ModSaveData.LightningDashInactive.Contains(level.Session.Area.LevelSet);
+            return XaphanModule.useUpgrades && XaphanModule.ModSettings.LightningDash && !XaphanModule.ModSaveData.LightningDashInactive.Contains(level.Session.Area.LevelSet);
         }
 
         private static void onPlayerDie(Player player)

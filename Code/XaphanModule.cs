@@ -2280,39 +2280,7 @@ namespace Celeste.Mod.XaphanHelper
             }
             else // Set upgrades to default values if the map is not using upgrades
             {
-                ModSettings.PowerGrip = true;
-                ModSettings.ClimbingKit = true;
-                ModSettings.SpiderMagnet = false;
-                ModSettings.DroneTeleport = false;
-                ModSettings.JumpBoost = false;
-                ModSettings.ScrewAttack = false;
-                ModSettings.VariaJacket = false;
-                ModSettings.GravityJacket = false;
-                ModSettings.Bombs = false;
-                ModSettings.MegaBombs = false;
-                ModSettings.RemoteDrone = false;
-                ModSettings.GoldenFeather = false;
-                ModSettings.Binoculars = false;
-                ModSettings.EtherealDash = false;
-                ModSettings.PortableStation = false;
-                ModSettings.PulseRadar = false;
-                ModSettings.DashBoots = true;
-                ModSettings.SpaceJump = 1;
-                ModSettings.HoverJet = false;
-                ModSettings.LightningDash = false;
-                ModSettings.LongBeam = false;
-                ModSettings.IceBeam = false;
-                ModSettings.WaveBeam = false;
-                ModSettings.Spazer = false;
-                ModSettings.PlasmaBeam = false;
-                ModSettings.MorphingBall = false;
-                ModSettings.MorphBombs = false;
-                ModSettings.SpringBall = false;
-                ModSettings.HighJumpBoots = false;
-                ModSettings.SpeedBooster = false;
-                ModSettings.MissilesModule = false;
-                ModSettings.SuperMissilesModule = false;
-                ModSettings.GrappleHook = false;
+                ResetUpgradesToDefault();
             }
 
             // Set flags based on previous player progress
@@ -3001,6 +2969,44 @@ namespace Celeste.Mod.XaphanHelper
             }
         }
 
+        private static void ResetUpgradesToDefault()
+        {
+            ModSettings.PowerGrip = true;
+            ModSettings.ClimbingKit = true;
+            ModSettings.SpiderMagnet = false;
+            ModSettings.DroneTeleport = false;
+            ModSettings.JumpBoost = false;
+            ModSettings.ScrewAttack = false;
+            ModSettings.VariaJacket = false;
+            ModSettings.GravityJacket = false;
+            ModSettings.Bombs = false;
+            ModSettings.MegaBombs = false;
+            ModSettings.RemoteDrone = false;
+            ModSettings.GoldenFeather = false;
+            ModSettings.Binoculars = false;
+            ModSettings.EtherealDash = false;
+            ModSettings.PortableStation = false;
+            ModSettings.PulseRadar = false;
+            ModSettings.DashBoots = true;
+            ModSettings.SpaceJump = 1;
+            ModSettings.HoverJet = false;
+            ModSettings.LightningDash = false;
+            ModSettings.LongBeam = false;
+            ModSettings.IceBeam = false;
+            ModSettings.WaveBeam = false;
+            ModSettings.Spazer = false;
+            ModSettings.PlasmaBeam = false;
+            ModSettings.MorphingBall = false;
+            ModSettings.MorphBombs = false;
+            ModSettings.SpringBall = false;
+            ModSettings.HighJumpBoots = false;
+            ModSettings.SpeedBooster = false;
+            ModSettings.MissilesModule = false;
+            ModSettings.SuperMissilesModule = false;
+            ModSettings.GrappleHook = false;
+            SpaceJump.SetJumpBuffer(0);
+        }
+
         private void onLevelExit(Level level, LevelExit exit, LevelExit.Mode mode, Session session, HiresSnow snow)
         {
             // Remove checks;
@@ -3061,6 +3067,7 @@ namespace Celeste.Mod.XaphanHelper
                 ModSaveData.fakePlayerPosition.Remove(level.Session.Area.LevelSet);
             }
             NoDroneSpawnSound = false;
+            ResetUpgradesToDefault();
             SaveSettings();
 
             // Store Current Light Mode in SaveData if using a Merge Chapters Controller

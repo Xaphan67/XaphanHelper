@@ -39,7 +39,7 @@ namespace Celeste.Mod.XaphanHelper.Upgrades
 
         public bool Active(Level level)
         {
-            return XaphanModule.ModSettings.GrappleHook && !XaphanModule.ModSaveData.GrappleHookInactive.Contains(level.Session.Area.LevelSet);
+            return XaphanModule.useUpgrades && XaphanModule.ModSettings.GrappleHook && !XaphanModule.ModSaveData.GrappleHookInactive.Contains(level.Session.Area.LevelSet);
         }
 
         public static bool isActive;
