@@ -96,6 +96,8 @@ namespace Celeste.Mod.XaphanHelper.Entities
                         case "Oxygen Small":
                             spriteStr = "OxygenSmall";
                             break;
+                        default:
+                            break;
                     }
                     path = "objects/XaphanHelper/CustomRefill/refill" + spriteStr + (type.Contains("Oxygen") ? "/" : "Once/");
                 }
@@ -175,6 +177,8 @@ namespace Celeste.Mod.XaphanHelper.Entities
                             Color = Calc.HexToColor("BFE9BF"),
                             Color2 = Calc.HexToColor("74CE74")
                         };
+                        break;
+                    default:
                         break;
                 }
                 if (string.IsNullOrEmpty(directory))
@@ -442,12 +446,17 @@ namespace Celeste.Mod.XaphanHelper.Entities
                     airRegen = manager.currentMaxAir;
                 }
             }
-            if ((((type == "One Dash" || type == "Two Dashes") && player.Dashes < (type == "Two Dashes" ? 2 : player.MaxDashes)) ||
-               ((type == "All" || type == "All (Two Dashes)") && player.Dashes < (type == "All (Two Dashes)" ? 2 : player.MaxDashes)) ||
-               (type.Contains("Jumps") && SpaceJump.GetJumpBuffer() == 0)) && drone == null ||
-               (type.Contains("Missiles") && drone != null) ||
-               (type.Contains("Oxygen") && manager != null && manager.air < manager.currentMaxAir && manager.air != -1) ||
-               (!type.Contains("Oxygen") && player.Stamina <= 20))
+            if (
+                (
+                    (type == "Max Dashes" && player.Dashes < player.MaxDashes) ||
+                    ((type == "One Dash" || type == "Two Dashes") && player.Dashes < (type == "Two Dashes" ? 2 : player.MaxDashes)) ||
+                    ((type == "All" || type == "All (Two Dashes)") && player.Dashes < (type == "All (Two Dashes)" ? 2 : player.MaxDashes)) ||
+                    (type.Contains("Jumps") && SpaceJump.GetJumpBuffer() == 0)
+                ) && drone == null ||
+                (type.Contains("Missiles") && drone != null) ||
+                (type.Contains("Oxygen") && manager != null && manager.air < manager.currentMaxAir && manager.air != -1) ||
+                (!type.Contains("Oxygen") && player.Stamina <= 20)
+            )
             {
                 Audio.Play(type.Contains("Two") ? "event:/new_content/game/10_farewell/pinkdiamond_touch" : "event:/game/general/diamond_touch", Position);
                 Input.Rumble(RumbleStrength.Medium, RumbleLength.Medium);
@@ -467,7 +476,12 @@ namespace Celeste.Mod.XaphanHelper.Entities
             float num = player.Speed.Angle();
             level.ParticlesFG.Emit(p_shatter, 5, Position, Vector2.One * 4f, num - (float)Math.PI / 2f);
             level.ParticlesFG.Emit(p_shatter, 5, Position, Vector2.One * 4f, num + (float)Math.PI / 2f);
-            if (type.Contains("All"))
+            if (type == "Max Dashes")
+            {
+                RefillDashes(player, true);
+                player.RefillStamina();
+            }
+            else if (type.Contains("All"))
             {
                 RefillDashes(player);
                 SpaceJump.SetJumpBuffer(XaphanModule.ModSettings.SpaceJump - 1);
@@ -505,16 +519,23 @@ namespace Celeste.Mod.XaphanHelper.Entities
             }
         }
 
-        private void RefillDashes(Player player)
+        private void RefillDashes(Player player, bool maxdashes = false)
         {
-            if (type.Contains("Two"))
+            if (maxdashes)
             {
-
-                player.Dashes = 2;
+                player.Dashes = player.MaxDashes;
             }
             else
             {
-                player.Dashes += 1;
+                if (type.Contains("Two"))
+                {
+
+                    player.Dashes = 2;
+                }
+                else
+                {
+                    player.Dashes += 1;
+                }
             }
         }
     }

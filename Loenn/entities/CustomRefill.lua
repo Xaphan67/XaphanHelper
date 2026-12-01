@@ -6,7 +6,7 @@ CustomRefill.name = "XaphanHelper/CustomRefill"
 CustomRefill.depth = -100
 CustomRefill.fieldInformation = {
     type = {
-        options = {"All", "All (Two Dashes)", "One Dash", "Two Dashes", "Max Jumps", "Missiles", "Super Missiles", "Oxygen", "Oxygen Small"},
+        options = {"All", "All (Two Dashes)", "One Dash", "Two Dashes", "Max Dashes", "Max Jumps", "Missiles", "Super Missiles", "Oxygen", "Oxygen Small"},
         editable = false
     },
     airSections = {
@@ -21,7 +21,7 @@ CustomRefill.placements = {
     name = "CustomRefill",
     data = {
         directory = "",
-        type = "All",
+        type = "Max Dashes",
         oneUse = false,
         respawnTime = 2.5
     }
