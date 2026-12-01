@@ -2628,6 +2628,11 @@ namespace Celeste.Mod.XaphanHelper
                     {
                         level.Session.Inventory.Dashes = 2;
                     }
+                    if (level.Session.Area.Mode != AreaMode.Normal)
+                    {
+                        level.Tracker.GetEntity<Player>().Dashes = 1;
+                        level.Session.Inventory.Dashes = 1;
+                    }
                 }
                 if (setSpaceJump || level.Session.GetFlag("Upgrade_SpaceJump"))
                 {
@@ -2755,6 +2760,11 @@ namespace Celeste.Mod.XaphanHelper
                         if (!string.IsNullOrEmpty(doubleDashFlag) && (ModSaveData.SavedFlags.Contains(prefix + "_" + doubleDashFlag) || level.Session.GetFlag(doubleDashFlag)))
                         {
                             level.Session.Inventory.Dashes = 2;
+                        }
+                        if (level.Session.Area.Mode != AreaMode.Normal)
+                        {
+                            level.Tracker.GetEntity<Player>().Dashes = 1;
+                            level.Session.Inventory.Dashes = 1;
                         }
                     }
                     if (HoverJetCollected(level))
