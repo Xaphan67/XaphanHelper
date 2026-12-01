@@ -89,10 +89,11 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
 
             // Borders
             MTexture border = GFX.Gui["feather/border"];
-            border.Draw(Position - new Vector2(Width / 2f + 10f, 145f));
-            border.Draw(Position + new Vector2(Width / 2f + 10f, -145f), Vector2.Zero, Color.White, new Vector2(-1, 1));
-            border.Draw(Position - new Vector2(Width / 2f + 10f, -145f), Vector2.Zero, Color.White, new Vector2(1, -1));
-            border.Draw(Position + new Vector2(Width / 2f + 10f, 145f), Vector2.Zero, Color.White, new Vector2(-1));
+            Color color = XaphanModule.ModSaveData.SavedFlags.Contains("Xaphan/0_GoldenStrawberryGet") ? Color.Gold : Color.White;
+            border.Draw(Position - new Vector2(Width / 2f + 10f, 145f), Vector2.Zero, color, new Vector2(1));
+            border.Draw(Position + new Vector2(Width / 2f + 10f, -145f), Vector2.Zero, color, new Vector2(-1, 1));
+            border.Draw(Position - new Vector2(Width / 2f + 10f, -145f), Vector2.Zero, color, new Vector2(1, -1));
+            border.Draw(Position + new Vector2(Width / 2f + 10f, 145f), Vector2.Zero, color, new Vector2(-1));
 
             // Portrait
             Portrait.RenderPosition = Position - new Vector2(Width / 2f - 135f, 0f);
