@@ -1,6 +1,6 @@
 ﻿- Name: XaphanHelper
-  Version: 1.0.79
+  Version: 1.0.80
   DLL: Code/bin/XaphanHelper.dll
   Dependencies:
     - Name: Everest
-      Version: 1.5184.0
+      Version: 1.6722.0
