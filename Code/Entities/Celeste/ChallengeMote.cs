@@ -412,7 +412,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                 foreach (XaphanModule.Upgrades upgrade in XaphanModule.Instance.UpgradeHandlers.Keys)
                 {
                     string u = upgrade.ToString();
-                    if ((!UpgradeCollected(u) || level.Session.GetFlag("Upgrade_" + u)) && !AllowedUpgrades.Contains(u))
+                    if (level.Session.GetFlag("Upgrade_" + u) && !AllowedUpgrades.Contains(u))
                     {
                         level.Session.SetFlag("Upgrade_" + u, false);
                         if (u == "SpaceJump")
@@ -428,9 +428,15 @@ namespace Celeste.Mod.XaphanHelper.Entities
                 }
                 if (level.Session.GetFlag("Double_Dash_Unlocked") && !AllowDoubleDash && player != null)
                 {
-                    level.Session.Inventory.Dashes = 1;
-                    player.Dashes = 1;
-                    level.Session.SetFlag("Had_Double_Dash", true);
+                    if (level.Session.Inventory.Dashes > 1)
+                    {
+                        level.Session.Inventory.Dashes = 1;
+                        level.Session.SetFlag("Had_Double_Dash", true);
+                    }
+                    if (player.Dashes > 1)
+                    {
+                        player.Dashes = 1;
+                    }
                 }
             }
         }
