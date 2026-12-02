@@ -796,7 +796,9 @@ namespace Celeste.Mod.XaphanHelper
             ScrewAttackManager.Load();
             MapDisplay.Load();
             PlayerPlatform.Load();
+            PlayerPlatformNew.Load();
             Slope.Load();
+            SlopeNew.Load();
             CameraBlocker.Load();
             HeatController.Load();
             JumpBlock.Load();
@@ -924,7 +926,9 @@ namespace Celeste.Mod.XaphanHelper
             ScrewAttackManager.Unload();
             MapDisplay.Unload();
             PlayerPlatform.Unload();
+            PlayerPlatformNew.Unload();
             Slope.Unload();
+            SlopeNew.Unload();
             CameraBlocker.Unload();
             HeatController.Unload();
             JumpBlock.Unload();

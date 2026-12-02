@@ -61,8 +61,8 @@ namespace Celeste.Mod.XaphanHelper.Entities
         public override void Added(Scene scene)
         {
             base.Added(scene);
-            SceneAs<Level>().Add(new Slope(Position, new Vector2(1f, 16f), true, "Right", 8, 1, "Horizontal", "Horizontal", "cement", "cement", false, false, "", "", false, true, false, false, false, "", true));
-            SceneAs<Level>().Add(new Slope(Position, new Vector2(-25f, 16f), true, "Left", 8, 1, "Horizontal", "Horizontal", "cement", "cement", false, false, "", "", false, true, false, false, false, "", true));
+            SceneAs<Level>().Add(new SlopeNew(Position, new Vector2(1f, 16f), true, "Right", 8, 1, "Horizontal", "Horizontal", "cement", "cement", false, false, "", "", false, true, false, false, false, "", true));
+            SceneAs<Level>().Add(new SlopeNew(Position, new Vector2(-25f, 16f), true, "Left", 8, 1, "Horizontal", "Horizontal", "cement", "cement", false, false, "", "", false, true, false, false, false, "", true));
             InvisibleBarrier floor = new InvisibleBarrier(Position + new Vector2(-16f, 18f), 32f, 6f);
             floor.SurfaceSoundIndex = 8;
             SceneAs<Level>().Add(floor);

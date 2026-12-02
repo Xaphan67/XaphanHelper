@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using Celeste.Mod.Entities;
 using Microsoft.Xna.Framework;
 using Mono.Cecil.Cil;
@@ -67,7 +68,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
 
         public bool Rainbow;
 
-        public bool AllowLight;
+        public bool CanJumpThrough;
 
         public bool VisualOnly;
 
@@ -83,9 +84,8 @@ namespace Celeste.Mod.XaphanHelper.Entities
 
         private bool PreventRefillOnSliding;
 
-        public Slope(Vector2 position, Vector2 offset, bool gentle, string side, int soundIndex, int slopeHeight, string tilesTop, string tilesBottom, string texture, string flagTexture, bool canSlide, bool forceSlide, string directory, string flagDirectory, bool upsideDown, bool noRender, bool stickyDash, bool rainbow, bool allowLight, string flag, bool affectPlayerSpeed, string renderMethod = "Type A", bool visualOnly = false, bool preventRefillOnSliding = false) : base(position + offset, 0, 0, true)
+        public Slope(Vector2 position, Vector2 offset, bool gentle, string side, int soundIndex, int slopeHeight, string tilesTop, string tilesBottom, string texture, string flagTexture, bool canSlide, bool forceSlide, string directory, string flagDirectory, bool upsideDown, bool noRender, bool stickyDash, bool rainbow, bool canJumpThrough, string flag, bool affectPlayerSpeed, string renderMethod = "Type A", bool visualOnly = false, bool preventRefillOnSliding = false) : base(position + offset, 0, 0, true)
         {
-
             Tag = Tags.TransitionUpdate;
             AllowStaticMovers = false;
             Collidable = false;
@@ -105,7 +105,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
             NoRender = noRender;
             StickyDash = stickyDash;
             Rainbow = rainbow;
-            AllowLight = allowLight;
+            CanJumpThrough = canJumpThrough;
             VisualOnly = visualOnly;
             Flag = flag;
             AffectPlayerSpeed = affectPlayerSpeed;
@@ -118,7 +118,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                     if (side == "Left")
                     {
                         colliderList = new ColliderList(new Hitbox(4, 1, 0, 0));
-                        if (!AllowLight)
+                        if (!CanJumpThrough)
                         {
                             lightOccludeBlocks.Add(new LightOccludeBlock(Position, 8, 2));
                         }
@@ -135,7 +135,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                             colliderList.Add(new Hitbox(Gentle ? 14 : 9, 1, (Gentle ? i * 16 : i * 8), 5 + i * 8));
                             colliderList.Add(new Hitbox(Gentle ? 16 : 10, 1, (Gentle ? i * 16 : i * 8), 6 + i * 8));
                             colliderList.Add(new Hitbox(Gentle ? 18 : 11, 1, (Gentle ? i * 16 : i * 8), 7 + i * 8));
-                            if (!AllowLight)
+                            if (!CanJumpThrough)
                             {
                                 lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2((Gentle ? i * 16 : i * 8), 1 + i * 8), 4 + (Gentle ? 6 : 5), 2));
                                 lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2((Gentle ? i * 16 : i * 8), 3 + i * 8), 4 + (Gentle ? 10 : 7), 2));
@@ -143,27 +143,12 @@ namespace Celeste.Mod.XaphanHelper.Entities
                                 lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2((Gentle ? i * 16 : i * 8), 7 + i * 8), 4 + (Gentle ? 18 : 11), 2));
                             }
                         }
-                        if (TilesBottom.Contains("Vertical"))
-                        {
-                            colliderList.Add(new Hitbox(4, 1, SlopeHeight * (Gentle ? 16 : 8), SlopeHeight * 8));
-                            colliderList.Add(new Hitbox(Gentle ? 6 : 5, 1, SlopeHeight * (Gentle ? 16 : 8), 1 + SlopeHeight * 8));
-                            colliderList.Add(new Hitbox(Gentle ? 8 : 6, 1, SlopeHeight * (Gentle ? 16 : 8), 2 + SlopeHeight * 8));
-                            if (!Gentle)
-                            {
-                                colliderList.Add(new Hitbox(7, 1, SlopeHeight * 8, 3 + SlopeHeight * 8));
-                            }
-                            if (!AllowLight)
-                            {
-                                lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2(SlopeHeight * (Gentle ? 16 : 8), 1 + SlopeHeight * 8), 4 + (Gentle ? 6 : 5), 2));
-                                lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2(SlopeHeight * (Gentle ? 16 : 8), 3 + SlopeHeight * 8), 4 + (Gentle ? 10 : 7), 2));
-                            }
-                        }
                         Collider = colliderList;
                     }
                     else
                     {
                         colliderList = new ColliderList(new Hitbox(4, 1, 20, 0));
-                        if (!AllowLight)
+                        if (!CanJumpThrough)
                         {
                             lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2(16, 0), 8, 2));
                         }
@@ -180,27 +165,12 @@ namespace Celeste.Mod.XaphanHelper.Entities
                             colliderList.Add(new Hitbox(Gentle ? 14 : 9, 1, (Gentle ? 10f - i * 16 : 15f - i * 8), 5 + i * 8));
                             colliderList.Add(new Hitbox(Gentle ? 16 : 10, 1, (Gentle ? 8f - i * 16 : 14f - i * 8), 6 + i * 8));
                             colliderList.Add(new Hitbox(Gentle ? 18 : 11, 1, (Gentle ? 6f - i * 16 : 13f - i * 8), 7 + i * 8));
-                            if (!AllowLight)
+                            if (!CanJumpThrough)
                             {
                                 lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2((Gentle ? 14f - i * 16 : 15f - i * 8), 1 + i * 8), 4 + (Gentle ? 6 : 5), 2));
                                 lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2((Gentle ? 10f - i * 16 : 13f - i * 8), 3 + i * 8), 4 + (Gentle ? 10 : 7), 2));
                                 lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2((Gentle ? 6f - i * 16 : 11f - i * 8), 5 + i * 8), 4 + (Gentle ? 14 : 9), 2));
                                 lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2((Gentle ? 2f - i * 16 : 9f - i * 8), 7 + i * 8), 4 + (Gentle ? 18 : 11), 2));
-                            }
-                        }
-                        if (TilesBottom.Contains("Vertical"))
-                        {
-                            colliderList.Add(new Hitbox(4, 1, (Gentle ? 20f - SlopeHeight * 16 : 20f - SlopeHeight * 8), SlopeHeight * 8));
-                            colliderList.Add(new Hitbox(Gentle ? 6 : 5, 1, (Gentle ? 18f - SlopeHeight * 16 : 19f - SlopeHeight * 8), 1 + SlopeHeight * 8));
-                            colliderList.Add(new Hitbox(Gentle ? 8 : 6, 1, (Gentle ? 16f - SlopeHeight * 16 : 18f - SlopeHeight * 8), 2 + SlopeHeight * 8));
-                            if (!Gentle)
-                            {
-                                colliderList.Add(new Hitbox(7, 1, 17f - SlopeHeight * 8, 3 + SlopeHeight * 8));
-                            }
-                            if (!AllowLight)
-                            {
-                                lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2(SlopeHeight * (Gentle ? 16 : 8), 1 + SlopeHeight * 8), 4 + (Gentle ? 6 : 5), 2));
-                                lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2(SlopeHeight * (Gentle ? 16 : 8), 3 + SlopeHeight * 8), 4 + (Gentle ? 10 : 7), 2));
                             }
                         }
                         Collider = colliderList;
@@ -211,7 +181,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                     if (side == "Left")
                     {
                         colliderList = new ColliderList(new Hitbox(8, 1, 0, 15));
-                        if (!AllowLight)
+                        if (!CanJumpThrough)
                         {
                             lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2(0, 14), 8, 2));
                         }
@@ -228,7 +198,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                             colliderList.Add(new Hitbox(Gentle ? 18 : 13, 1, (Gentle ? i * 16 : i * 8), 7 + 3 - i * 8));
                             colliderList.Add(new Hitbox(Gentle ? 20 : 14, 1, (Gentle ? i * 16 : i * 8), 7 + 2 - i * 8));
                             colliderList.Add(new Hitbox(Gentle ? 22 : 15, 1, (Gentle ? i * 16 : i * 8), 7 + 1 - i * 8));
-                            if (!AllowLight)
+                            if (!CanJumpThrough)
                             {
                                 lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2((Gentle ? i * 16 : i * 8), 7 + 6 - i * 8), Gentle ? 10 : 9, 2));
                                 lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2((Gentle ? i * 16 : i * 8), 7 + 4 - i * 8), Gentle ? 14 : 11, 2));
@@ -241,7 +211,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                     else
                     {
                         colliderList = new ColliderList(new Hitbox(8, 1, 16, 15));
-                        if (!AllowLight)
+                        if (!CanJumpThrough)
                         {
                             lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2(16, 14), 8, 2));
                         }
@@ -258,7 +228,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                             colliderList.Add(new Hitbox(Gentle ? 18 : 13, 1, (Gentle ? 6f - i * 16 : 11f - i * 8), 7 + 3 - i * 8));
                             colliderList.Add(new Hitbox(Gentle ? 20 : 14, 1, (Gentle ? 4f - i * 16 : 10f - i * 8), 7 + 2 - i * 8));
                             colliderList.Add(new Hitbox(Gentle ? 22 : 15, 1, (Gentle ? 2f - i * 16 : 9f - i * 8), 7 + 1 - i * 8));
-                            if (!AllowLight)
+                            if (!CanJumpThrough)
                             {
                                 lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2((Gentle ? 14f - i * 16 : 15f - i * 8), 7 + 6 - i * 8), Gentle ? 10 : 9, 2));
                                 lightOccludeBlocks.Add(new LightOccludeBlock(Position + new Vector2((Gentle ? 10f - i * 16 : 13f - i * 8), 7 + 4 - i * 8), Gentle ? 14 : 11, 2));
@@ -290,8 +260,8 @@ namespace Celeste.Mod.XaphanHelper.Entities
         }
 
         public Slope(EntityData data, Vector2 offset) : this(data.Position, offset, data.Bool("gentle"), data.Attr("side"), data.Int("soundIndex"), data.Int("slopeHeight", 1), data.Attr("tilesTop"), data.Attr("tilesBottom"),
-        data.Attr("texture", "cement"), data.Attr("flagTexture", ""), data.Bool("canSlide", false), data.Bool("forceSlide", false), data.Attr("customDirectory", ""), data.Attr("flagCustomDirectory", ""), data.Bool("upsideDown", false), data.Bool("noRender", false), data.Bool("stickyDash", false), data.Bool("rainbow", false),
-        data.Bool("canJumpThrough", false) || data.Bool("allowLight", false), data.Attr("flag", ""), data.Bool("affectPlayerSpeed", false), data.Attr("renderMethod", "Type A"), data.Bool("visualOnly", false), data.Bool("preventRefillOnSliding", false))
+            data.Attr("texture", "cement"), data.Attr("flagTexture", ""), data.Bool("canSlide", false), data.Bool("forceSlide", false), data.Attr("customDirectory", ""), data.Attr("flagCustomDirectory", ""), data.Bool("upsideDown", false), data.Bool("noRender", false), data.Bool("stickyDash", false), data.Bool("rainbow", false),
+            data.Bool("canJumpThrough", false), data.Attr("flag", ""), data.Bool("affectPlayerSpeed", false), data.Attr("renderMethod", "Type A"), data.Bool("visualOnly", false), data.Bool("preventRefillOnSliding", false))
         {
 
         }
@@ -300,86 +270,59 @@ namespace Celeste.Mod.XaphanHelper.Entities
         {
             On.Celeste.Actor.MoveH += onActorMoveH;
             On.Celeste.Actor.TrySquishWiggle_CollisionData_int_int += onActorTrySquishWiggle;
+            On.Celeste.TheoCrystal.Update += TheoCrystalOnUpdate;
+            On.Celeste.TheoCrystal.OnCollideH += TheoCrystalOnOnCollideH;
+            On.Celeste.Glider.Update += GliderOnUpdate;
+            On.Celeste.Glider.OnCollideH += GliderOnOnCollideH;
+            On.Celeste.Puffer.Update += PufferOnUpdate;
+            On.Celeste.Seeker.Update += SeekerOnUpdate;
+            On.Celeste.Debris.Update += DebrisOnUpdate;
+            On.Celeste.MoveBlock.Update += MoveBlockOnUpdate;
             On.Celeste.Player.Update += modPlayerUpdate;
             IL.Celeste.Player.NormalUpdate += ilPlayerNormalUpdate;
-            IL.Monocle.EntityList.Update += ilEntityListUpdate;
+            Everest.Events.Level.OnLoadEntity += OnLoadEntity;
+        }
+
+        private static bool onActorTrySquishWiggle(On.Celeste.Actor.orig_TrySquishWiggle_CollisionData_int_int orig, Actor self, CollisionData data, int wiggleX, int wiggleY)
+        {
+            if (data.Pusher.GetType() == typeof(PlayerPlatform))
+            {
+                PlayerPlatform platform = (PlayerPlatform)data.Pusher;
+                if (platform.UpsideDown)
+                {
+                    self.Top = platform.Bottom;
+                    return true;
+                }
+            }
+            return orig(self, data, wiggleX, wiggleY);
         }
 
         public static void Unload()
         {
             On.Celeste.Actor.MoveH -= onActorMoveH;
             On.Celeste.Actor.TrySquishWiggle_CollisionData_int_int -= onActorTrySquishWiggle;
+            On.Celeste.TheoCrystal.Update -= TheoCrystalOnUpdate;
+            On.Celeste.TheoCrystal.OnCollideH -= TheoCrystalOnOnCollideH;
+            On.Celeste.Glider.Update -= GliderOnUpdate;
+            On.Celeste.Glider.OnCollideH -= GliderOnOnCollideH;
+            On.Celeste.Puffer.Update -= PufferOnUpdate;
+            On.Celeste.Seeker.Update -= SeekerOnUpdate;
+            On.Celeste.Debris.Update -= DebrisOnUpdate;
+            On.Celeste.MoveBlock.Update -= MoveBlockOnUpdate;
             On.Celeste.Player.Update -= modPlayerUpdate;
             IL.Celeste.Player.NormalUpdate -= ilPlayerNormalUpdate;
-            IL.Monocle.EntityList.Update -= ilEntityListUpdate;
+            Everest.Events.Level.OnLoadEntity -= OnLoadEntity;
         }
 
-        private static void ilEntityListUpdate(ILContext il)
+        private static bool OnLoadEntity(Level level, LevelData levelData, Vector2 offset, EntityData entityData)
         {
-            ILCursor cursor = new(il);
-            if (cursor.TryGotoNext(MoveType.Before, instr => instr.MatchCallvirt<Entity>("Update")))
+            // Force new slopes in SoCM
+            if (entityData.Name == "XaphanHelper/Slope" && level.Session.Area.LevelSet == "Xaphan/0")
             {
-                cursor.Remove();
-                cursor.EmitDelegate(WrappedEntityUpdate);
+                level.Add(new SlopeNew(entityData, offset));
+                return true;
             }
-        }
-
-        private static void WrappedEntityUpdate(Entity entity)
-        {
-            if (entity is Actor actor && actor is not Player)
-            {
-                List<Slope> enabledSlopes = SetCollisionForEntity(actor);
-                actor.Update();
-                RestoreCollisionForEntity(enabledSlopes, actor.Scene);
-            }
-            else if (entity is Solid solid)
-            {
-                List<Slope> enabledSlopes = SetCollisionForEntity(solid);
-                solid.Update();
-                RestoreCollisionForEntity(enabledSlopes, solid.Scene);
-            }
-            else
-            {
-                entity.Update();
-            }
-        }
-
-        public static List<Slope> SetCollisionForEntity(Entity entity)
-        {
-            List<Slope> enabledSlopes = new();
-            if (entity?.Scene == null)
-            {
-                return enabledSlopes;
-            }
-            foreach (PlayerPlatform platform in entity.Scene.Tracker.GetEntities<PlayerPlatform>())
-            {
-                platform.Collidable = false;
-            }
-            foreach (Slope slope in entity.Scene.Tracker.GetEntities<Slope>())
-            {
-                if (slope.IsApproachingFromCollidableSide(entity))
-                {
-                    slope.Collidable = true;
-                    enabledSlopes.Add(slope);
-                }
-            }
-            return enabledSlopes;
-        }
-
-        public static void RestoreCollisionForEntity(List<Slope> enabledSlopes, Scene scene)
-        {
-            foreach (Slope slope in enabledSlopes)
-            {
-                slope.Collidable = false;
-            }
-            if (scene != null)
-            {
-                Player player = scene.Tracker.GetEntity<Player>();
-                foreach (PlayerPlatform platform in scene.Tracker.GetEntities<PlayerPlatform>())
-                {
-                    platform.SetCollision(player);
-                }
-            }
+            return false;
         }
 
         private static bool onActorMoveH(On.Celeste.Actor.orig_MoveH orig, Actor self, float moveH, Collision onCollide, Solid pusher)
@@ -395,18 +338,137 @@ namespace Celeste.Mod.XaphanHelper.Entities
             return orig(self, moveH, onCollide, pusher);
         }
 
-        private static bool onActorTrySquishWiggle(On.Celeste.Actor.orig_TrySquishWiggle_CollisionData_int_int orig, Actor self, CollisionData data, int wiggleX, int wiggleY)
+        private static void TheoCrystalOnUpdate(On.Celeste.TheoCrystal.orig_Update orig, TheoCrystal self)
         {
-            if (data.Pusher.GetType() == typeof(PlayerPlatform))
+            if (self.GetType() != typeof(TheoCrystal))
             {
-                PlayerPlatform platform = (PlayerPlatform)data.Pusher;
-                if (platform.UpsideDown)
+                orig(self);
+                return;
+            }
+            SetCollisionBeforeUpdate(self);
+            orig(self);
+            if (!self.Hold.IsHeld)
+            {
+                foreach (Slope slope in self.SceneAs<Level>().Tracker.GetEntities<Slope>())
                 {
-                    self.Top = platform.Bottom;
-                    return true;
+                    if (slope.UpsideDown && self.CollideCheck(slope))
+                    {
+                        self.Position.Y += 1;
+                    }
                 }
             }
-            return orig(self, data, wiggleX, wiggleY);
+            SetCollisionAfterUpdate(self);
+        }
+
+        private static void TheoCrystalOnOnCollideH(On.Celeste.TheoCrystal.orig_OnCollideH orig, TheoCrystal self, CollisionData data)
+        {
+            if (data.Hit is Slope)
+            {
+                self.Speed.X *= -0.4f;
+            }
+            else
+            {
+                orig(self, data);
+            }
+        }
+
+        private static void GliderOnUpdate(On.Celeste.Glider.orig_Update orig, Glider self)
+        {
+            if (self.GetType() != typeof(Glider))
+            {
+                orig(self);
+                return;
+            }
+            SetCollisionBeforeUpdate(self);
+            orig(self);
+            if (!self.Hold.IsHeld)
+            {
+                foreach (Slope slope in self.SceneAs<Level>().Tracker.GetEntities<Slope>())
+                {
+                    if (slope.UpsideDown && self.CollideCheck(slope))
+                    {
+                        self.Position.Y += 1;
+                    }
+                }
+            }
+            SetCollisionAfterUpdate(self);
+        }
+
+        private static void GliderOnOnCollideH(On.Celeste.Glider.orig_OnCollideH orig, Glider self, CollisionData data)
+        {
+            if (data.Hit is Slope)
+            {
+                if (self.Speed.X < -50f)
+                {
+                    Audio.Play("event:/new_content/game/10_farewell/glider_wallbounce_left", self.Position);
+                }
+                else if (self.Speed.X > 50f)
+                {
+                    Audio.Play("event:/new_content/game/10_farewell/glider_wallbounce_right", self.Position);
+                }
+                self.Speed.X *= -1f;
+            }
+            else
+            {
+                orig(self, data);
+            }
+        }
+
+        private static void PufferOnUpdate(On.Celeste.Puffer.orig_Update orig, Puffer self)
+        {
+            if (self.GetType() != typeof(Puffer))
+            {
+                orig(self);
+                return;
+            }
+            SetCollisionBeforeUpdate(self);
+            orig(self);
+            foreach (Slope slope in self.SceneAs<Level>().Tracker.GetEntities<Slope>())
+            {
+                if (slope.UpsideDown && self.CollideCheck(slope))
+                {
+                    self.Position.Y += 1;
+                }
+            }
+            SetCollisionAfterUpdate(self);
+        }
+
+        private static void SeekerOnUpdate(On.Celeste.Seeker.orig_Update orig, Seeker self)
+        {
+            if (self.GetType() != typeof(Seeker))
+            {
+                orig(self);
+                return;
+            }
+            SetCollisionBeforeUpdate(self);
+            orig(self);
+            foreach (Slope slope in self.SceneAs<Level>().Tracker.GetEntities<Slope>())
+            {
+                if (slope.UpsideDown && self.CollideCheck(slope))
+                {
+                    self.Position.Y += 1;
+                }
+            }
+            SetCollisionAfterUpdate(self);
+        }
+
+        private static void DebrisOnUpdate(On.Celeste.Debris.orig_Update orig, Debris self)
+        {
+            if (self.GetType() != typeof(Debris))
+            {
+                orig(self);
+                return;
+            }
+            SetCollisionBeforeUpdate(self);
+            orig(self);
+            foreach (Slope slope in self.SceneAs<Level>().Tracker.GetEntities<Slope>())
+            {
+                if (slope.UpsideDown && self.CollideCheck(slope))
+                {
+                    self.Position.Y += 1;
+                }
+            }
+            SetCollisionAfterUpdate(self);
         }
 
         private static void modPlayerUpdate(On.Celeste.Player.orig_Update orig, Player self)
@@ -435,6 +497,25 @@ namespace Celeste.Mod.XaphanHelper.Entities
                 XaphanModule.MaxRunSpeed = 0;
             }
             orig(self);
+        }
+
+        private static void MoveBlockOnUpdate(On.Celeste.MoveBlock.orig_Update orig, MoveBlock self)
+        {
+            if (self.GetType() != typeof(MoveBlock))
+            {
+                orig(self);
+                return;
+            }
+            SetCollisionBeforeUpdate(self);
+            orig(self);
+            foreach (Slope slope in self.SceneAs<Level>().Tracker.GetEntities<Slope>())
+            {
+                if (slope.UpsideDown && self.CollideCheck(slope))
+                {
+                    self.Position.Y += 1;
+                }
+            }
+            SetCollisionAfterUpdate(self);
         }
 
         private static void ilPlayerNormalUpdate(ILContext il)
@@ -488,10 +569,144 @@ namespace Celeste.Mod.XaphanHelper.Entities
             return 1f + speedFactor;
         }
 
+        public static void SetCollisionBeforeUpdate(Actor actor)
+        {
+            List<Entity> playerPlatforms = actor.Scene.Tracker.GetEntities<PlayerPlatform>().ToList();
+            List<Entity> slopes = actor.Scene.Tracker.GetEntities<Slope>().ToList();
+            foreach (Slope slope in slopes)
+            {
+                if (slope.CollideCheck(actor))
+                {
+                    slope.Collidable = true;
+                }
+                else
+                {
+                    if (slope.CanJumpThrough)
+                    {
+                        if (!slope.UpsideDown)
+                        {
+                            if (slope.Side == "Right")
+                            {
+                                if ((slope.SlopeBottom.X - slope.SlopeTop.X) * (actor.BottomCenter.Y - slope.SlopeTop.Y) - (slope.SlopeBottom.Y - slope.SlopeTop.Y) * (actor.BottomCenter.X - slope.SlopeTop.X) >= 0)
+                                {
+                                    slope.Collidable = true;
+                                }
+                            }
+                            else if (slope.Side == "Left")
+                            {
+                                if ((slope.SlopeBottom.X - slope.SlopeTop.X) * (actor.BottomCenter.Y - slope.SlopeTop.Y) - (slope.SlopeBottom.Y - slope.SlopeTop.Y) * (actor.BottomCenter.X - slope.SlopeTop.X) <= 0)
+                                {
+                                    slope.Collidable = true;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if (slope.Side == "Right")
+                            {
+                                if ((slope.SlopeBottom.X - slope.SlopeTop.X) * (actor.TopRight.Y - slope.SlopeTop.Y) - (slope.SlopeBottom.Y - slope.SlopeTop.Y) * (actor.TopRight.X - slope.SlopeTop.X) >= 0)
+                                {
+                                    slope.Collidable = true;
+                                }
+                            }
+                            else if (slope.Side == "Left")
+                            {
+                                if ((slope.SlopeBottom.X - slope.SlopeTop.X) * (actor.TopLeft.Y - slope.SlopeTop.Y) - (slope.SlopeBottom.Y - slope.SlopeTop.Y) * (actor.TopLeft.X - slope.SlopeTop.X) <= 0)
+                                {
+                                    slope.Collidable = true;
+                                }
+                            }
+                        }
+                    }
+                    else if (!slope.UpsideDown || (slope.UpsideDown && ((slope.Side == "Right" && actor.Right < slope.Right) || (slope.Side == "Left" && actor.Left > slope.Left))))
+                    {
+                        slope.Collidable = true;
+                    }
+                }
+            }
+            foreach (PlayerPlatform platform in playerPlatforms)
+            {
+                platform.Collidable = false;
+            }
+        }
+
+        public static void SetCollisionBeforeUpdate(Solid solid)
+        {
+            List<Entity> playerPlatforms = solid.Scene.Tracker.GetEntities<PlayerPlatform>().ToList();
+            List<Entity> slopes = solid.Scene.Tracker.GetEntities<Slope>().ToList();
+            foreach (Slope slope in slopes)
+            {
+                if (slope.CollideCheck(solid))
+                {
+                    slope.Collidable = true;
+                }
+                else
+                {
+                    if (slope.CanJumpThrough)
+                    {
+                        if (!slope.UpsideDown)
+                        {
+                            if (slope.Side == "Right")
+                            {
+                                if ((slope.SlopeBottom.X - slope.SlopeTop.X) * (solid.BottomCenter.Y - slope.SlopeTop.Y) - (slope.SlopeBottom.Y - slope.SlopeTop.Y) * (solid.BottomCenter.X - slope.SlopeTop.X) >= 0)
+                                {
+                                    slope.Collidable = true;
+                                }
+                            }
+                            else if (slope.Side == "Left")
+                            {
+                                if ((slope.SlopeBottom.X - slope.SlopeTop.X) * (solid.BottomCenter.Y - slope.SlopeTop.Y) - (slope.SlopeBottom.Y - slope.SlopeTop.Y) * (solid.BottomCenter.X - slope.SlopeTop.X) <= 0)
+                                {
+                                    slope.Collidable = true;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            if (slope.Side == "Right")
+                            {
+                                if ((slope.SlopeBottom.X - slope.SlopeTop.X) * (solid.TopRight.Y - slope.SlopeTop.Y) - (slope.SlopeBottom.Y - slope.SlopeTop.Y) * (solid.TopRight.X - slope.SlopeTop.X) >= 0)
+                                {
+                                    slope.Collidable = true;
+                                }
+                            }
+                            else if (slope.Side == "Left")
+                            {
+                                if ((slope.SlopeBottom.X - slope.SlopeTop.X) * (solid.TopLeft.Y - slope.SlopeTop.Y) - (slope.SlopeBottom.Y - slope.SlopeTop.Y) * (solid.TopLeft.X - slope.SlopeTop.X) <= 0)
+                                {
+                                    slope.Collidable = true;
+                                }
+                            }
+                        }
+                    }
+                    else if (!slope.UpsideDown || (slope.UpsideDown && ((slope.Side == "Right" && solid.Right < slope.Right) || (slope.Side == "Left" && solid.Left > slope.Left))))
+                    {
+                        slope.Collidable = true;
+                    }
+                }
+            }
+            foreach (PlayerPlatform platform in playerPlatforms)
+            {
+                platform.Collidable = false;
+            }
+        }
+
+
+        public static void SetCollisionAfterUpdate(Entity entity)
+        {
+            List<Entity> slopes = entity.Scene.Tracker.GetEntities<Slope>().ToList();
+            Player player = entity.Scene.Tracker.GetEntity<Player>();
+            slopes.ForEach(entity => entity.Collidable = false);
+
+            foreach (PlayerPlatform platform in entity.Scene.Tracker.GetEntities<PlayerPlatform>())
+            {
+                platform.RestoreCollisionForPlayer();
+            }
+        }
+
         public override void Added(Scene scene)
         {
             base.Added(scene);
-            Collidable = false;
             foreach (LightOccludeBlock lightOccludeBlock in lightOccludeBlocks)
             {
                 SceneAs<Level>().Add(lightOccludeBlock);
@@ -565,10 +780,10 @@ namespace Celeste.Mod.XaphanHelper.Entities
             }
             if (!VisualOnly)
             {
-                SceneAs<Level>().Add(new PlayerPlatform(Position + new Vector2(Side == "Right" ? ((Gentle ? -(SlopeHeight - 1) * 16 : -(SlopeHeight - 1) * 8) + 8) * (UpsideDown ? -1 : 1) : 0 + 0, 4 + (8 * (SlopeHeight - 1) + 4)) * (UpsideDown ? -1 : 1), Gentle ? 8 + 16 * SlopeHeight : 8 + 8 * SlopeHeight, Gentle, Side, SoundIndex, SlopeHeight, CanSlide, ForceSlide, Top, AffectPlayerSpeed, UpsideDown, StickyDash, PreventRefillOnSliding));
+                SceneAs<Level>().Add(new PlayerPlatform(Position + new Vector2(Side == "Right" ? ((Gentle ? -(SlopeHeight - 1) * 16 : -(SlopeHeight - 1) * 8) + 8) * (UpsideDown ? -1 : 1) : 0 + 0, (8 * (SlopeHeight - 1) + 4)) * (UpsideDown ? -1 : 1), Gentle ? 8 + 16 * SlopeHeight : 8 + 8 * SlopeHeight, Gentle, Side, SoundIndex, SlopeHeight, CanSlide, ForceSlide, Top, AffectPlayerSpeed, UpsideDown, StickyDash, CanJumpThrough, PreventRefillOnSliding));
                 if (!UpsideDown)
                 {
-                    SceneAs<Level>().Add(new FakePlayerPlatform(Position + new Vector2(Side == "Right" ? ((Gentle ? -(SlopeHeight - 1) * 16 : -(SlopeHeight - 1) * 8) + 8) * (UpsideDown ? -1 : 1) : 0 + 0, (8 * (SlopeHeight - 1) + 4)) * (UpsideDown ? -1 : 1), Gentle ? 8 + 16 * SlopeHeight : 8 + 8 * SlopeHeight, Gentle, Side, SoundIndex, SlopeHeight, Top, UpsideDown, StickyDash));
+                    SceneAs<Level>().Add(new FakePlayerPlatform(Position + new Vector2(Side == "Right" ? ((Gentle ? -(SlopeHeight - 1) * 16 : -(SlopeHeight - 1) * 8) + 8) * (UpsideDown ? -1 : 1) : 0 + 0, (8 * (SlopeHeight - 1) + 4)) * (UpsideDown ? -1 : 1), Gentle ? 8 + 16 * SlopeHeight : 8 + 8 * SlopeHeight, Gentle, Side, SoundIndex, SlopeHeight, Top, UpsideDown, StickyDash, CanJumpThrough));
                 }
             }
 
@@ -611,15 +826,16 @@ namespace Celeste.Mod.XaphanHelper.Entities
             return Calc.HsvToColor(0.4f + Calc.YoYo(value) * 0.4f, 0.4f, 0.9f);
         }
 
-        private bool IsApproachingFromCollidableSide(Entity entity)
+        public override void Update()
         {
-            if (CollideCheck(entity))
+            if (SceneAs<Level>().Tracker.GetEntities<DroneDebris>().Count > 0 && !CanJumpThrough)
             {
-                return true;
+                Collidable = true;
             }
-            Vector2 testPoint = Side == "Right" ? entity.TopRight : entity.TopLeft;
-            float sideValue = (SlopeBottom.X - SlopeTop.X) * (testPoint.Y - SlopeTop.Y) - (SlopeBottom.Y - SlopeTop.Y) * (testPoint.X - SlopeTop.X);
-            return Side == "Right" ? sideValue >= 0 : sideValue <= 0;
+            else
+            {
+                Collidable = false;
+            }
         }
 
         public void DrawSlopesTiles(Vector2 Pos)

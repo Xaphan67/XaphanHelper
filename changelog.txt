@@ -1,3 +1,6 @@
+Version 1.0.81 :
+- Slopes adjustments from version 1.0.80 are now only effective for slopes added to maps with this version of the helper, to prevent the adjustments to break old TASes
+
 Version 1.0.80 :
 - Added Custom Crumble Block
 - Added Custom Falling Block

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using Celeste.Mod.XaphanHelper.Controllers;
 using Microsoft.Xna.Framework;
 using Monocle;
@@ -24,6 +25,8 @@ namespace Celeste.Mod.XaphanHelper.Entities
 
         public bool StickyDash;
 
+        public bool CanJumpThrough;
+
         private int SlopeHeight;
 
         public float platfromWidth;
@@ -42,13 +45,8 @@ namespace Celeste.Mod.XaphanHelper.Entities
 
         private bool PreventRefillOnSliding;
 
-        private float previousPlayerBottom;
-
-        private float previousPlayerTop;
-
-        public PlayerPlatform(Vector2 position, int width, bool gentle, string side, int soundIndex, int slopeHeight, bool canSlide, bool forceSlide, float top, bool affectPlayerSpeed, bool upsideDown = false, bool stickyDash = false, bool preventRefillOnSliding = false) : base(position, width, 4, true)
+        public PlayerPlatform(Vector2 position, int width, bool gentle, string side, int soundIndex, int slopeHeight, bool canSlide, bool forceSlide, float top, bool affectPlayerSpeed, bool upsideDown = false, bool stickyDash = false, bool canJumpThrough = false, bool preventRefillOnSliding = false) : base(position, width, 4, true)
         {
-            Tag = Tags.TransitionUpdate;
             AllowStaticMovers = false;
             Gentle = gentle;
             Side = side;
@@ -62,6 +60,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
             slopeTop = top;
             AffectPlayerSpeed = affectPlayerSpeed;
             StickyDash = stickyDash;
+            CanJumpThrough = canJumpThrough;
             PreventRefillOnSliding = preventRefillOnSliding;
         }
 
@@ -167,7 +166,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                 {
                     if (platform.InView())
                     {
-                        if (platform.GetPlayerRider() == self && platform.ForceSlide && platform.PreventRefillOnSliding)
+                        if (platform.GetPlayerRider() == self && platform.ForceSlide && platform.Sliding && platform.PreventRefillOnSliding)
                         {
                             return false;
                         }
@@ -196,7 +195,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
         public override void Added(Scene scene)
         {
             base.Added(scene);
-            StartPosition = Position + Vector2.UnitY * 4;
+            StartPosition = Position;
         }
 
         public override void Update()
@@ -253,8 +252,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                             {
                                 player.MoveToY(player.Position.Y - 1);
                             }
-                            float verticalMargin = Math.Abs(player.Speed.Y) * Engine.DeltaTime + 4f;
-                            if (player.Bottom > StartPosition.Y + verticalMargin)
+                            if (player.Bottom > StartPosition.Y + 4)
                             {
                                 Collidable = false;
                             }
@@ -287,10 +285,10 @@ namespace Celeste.Mod.XaphanHelper.Entities
                                         player.Speed.X = 250f;
                                     }
                                 }
-                                if (player.BottomCenter.X < Right + 8 && Position.Y >= StartPosition.Y - 8 * (SlopeHeight + 1) - 4)
+                                if (player.BottomCenter.X < Right + 16 && Position.Y >= StartPosition.Y - 8 * SlopeHeight - 4)
                                 {
-                                    EndPosition = new Vector2(StartPosition.X, StartPosition.Y - (Right - (Gentle ? -20 : -8) - player.BottomCenter.X + (((XaphanModule.useMetroidGameplay && MetroidGameplayController.Shinesparking) || (!XaphanModule.useMetroidGameplay && SceneAs<Level>().Session.GetFlag("Xaphan_Helper_Shinesparking"))) ? 16f : 4f)) / (Gentle ? 2 : 1));
-                                    MoveSlope();
+                                    EndPosition = new Vector2(StartPosition.X, StartPosition.Y - (Right - (Gentle ? -4 : 0) - player.BottomCenter.X + (((XaphanModule.useMetroidGameplay && MetroidGameplayController.Shinesparking) || (!XaphanModule.useMetroidGameplay && SceneAs<Level>().Session.GetFlag("Xaphan_Helper_Shinesparking"))) ? 16f : 4f)) / (Gentle ? 2 : 1));
+                                    Add(new Coroutine(MoveSlope()));
                                 }
                             }
                             else if (Side == "Right")
@@ -318,10 +316,10 @@ namespace Celeste.Mod.XaphanHelper.Entities
                                         player.Speed.X = -250f;
                                     }
                                 }
-                                if (player.BottomCenter.X > Left - 8 && Position.Y >= StartPosition.Y - 8 * (SlopeHeight + 1) - 4)
+                                if (player.BottomCenter.X > Left - 16 && Position.Y >= StartPosition.Y - 8 * SlopeHeight - 4)
                                 {
-                                    EndPosition = new Vector2(StartPosition.X, StartPosition.Y + (Left + (Gentle ? -20 : -8) - player.BottomCenter.X - (((XaphanModule.useMetroidGameplay && MetroidGameplayController.Shinesparking) || (!XaphanModule.useMetroidGameplay && SceneAs<Level>().Session.GetFlag("Xaphan_Helper_Shinesparking"))) ? 16f : 4f)) / (Gentle ? 2 : 1));
-                                    MoveSlope();
+                                    EndPosition = new Vector2(StartPosition.X, StartPosition.Y + (Left + (Gentle ? -4 : 0) - player.BottomCenter.X - (((XaphanModule.useMetroidGameplay && MetroidGameplayController.Shinesparking) || (!XaphanModule.useMetroidGameplay && SceneAs<Level>().Session.GetFlag("Xaphan_Helper_Shinesparking"))) ? 16f : 4f)) / (Gentle ? 2 : 1));
+                                    Add(new Coroutine(MoveSlope()));
                                 }
                             }
                         }
@@ -331,8 +329,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                             {
                                 player.MoveToY(player.Position.Y + 1);
                             }
-                            float verticalMargin = Math.Abs(player.Speed.Y) * Engine.DeltaTime + 12f;
-                            if (player.Top < StartPosition.Y + verticalMargin)
+                            if (player.Top < StartPosition.Y + 12)
                             {
                                 Collidable = false;
                             }
@@ -345,7 +342,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                                 if (player.BottomCenter.X < Right && player.BottomCenter.X > Left + 7 && Position.Y >= StartPosition.Y - 8 * SlopeHeight - 4)
                                 {
                                     EndPosition = new Vector2(StartPosition.X, StartPosition.Y - (Right - (Gentle ? -4 : 0) - player.BottomCenter.X + (((XaphanModule.useMetroidGameplay && MetroidGameplayController.Shinesparking) || (!XaphanModule.useMetroidGameplay && SceneAs<Level>().Session.GetFlag("Xaphan_Helper_Shinesparking"))) ? (Gentle ? 16f : 8f) : (Gentle ? 8f : 4f))) / (Gentle ? 2 : 1) * -1 - (Gentle ? 2 : 0));
-                                    MoveSlope();
+                                    Add(new Coroutine(MoveSlope()));
                                 }
                                 if (player.BottomCenter.X < Left + 7)
                                 {
@@ -357,7 +354,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                                 if (player.BottomCenter.X > Left && player.BottomCenter.X < Right - 7 && Position.Y >= StartPosition.Y - 8 * SlopeHeight - 4)
                                 {
                                     EndPosition = new Vector2(StartPosition.X, StartPosition.Y + (Left + (Gentle ? -4 : 0) - player.BottomCenter.X - (((XaphanModule.useMetroidGameplay && MetroidGameplayController.Shinesparking) || (!XaphanModule.useMetroidGameplay && SceneAs<Level>().Session.GetFlag("Xaphan_Helper_Shinesparking"))) ? (Gentle ? 16f : 8f) : (Gentle ? 8f : 4f))) / (Gentle ? 2 : 1) * -1 - (Gentle ? 2 : 0));
-                                    MoveSlope();
+                                    Add(new Coroutine(MoveSlope()));
                                 }
                                 if (player.BottomCenter.X > Right - 7)
                                 {
@@ -383,12 +380,14 @@ namespace Celeste.Mod.XaphanHelper.Entities
             }
         }
 
-        public void MoveSlope()
+        public IEnumerator MoveSlope()
         {
             if (!SceneAs<Level>().Session.GetFlag("Xaphan_Helper_Ceiling"))
             {
-                MoveToY(Math.Max(EndPosition.Y, StartPosition.Y - 8 * (SlopeHeight + 1) - 4), 0);
+                MoveToY(Math.Max(EndPosition.Y, StartPosition.Y - 8 * SlopeHeight - 4), 0);
             }
+
+            yield return null;
         }
 
         public void TurnOffCollision(bool state)
@@ -398,10 +397,10 @@ namespace Celeste.Mod.XaphanHelper.Entities
 
         public bool InView()
         {
-            Camera camera = (Scene as Level).Camera;
-            if (X > camera.X - 16f && Y > camera.Y - 16f && X < camera.X + 320f + 16f)
+            Camera camera = (base.Scene as Level).Camera;
+            if (base.X > camera.X - 16f && base.Y > camera.Y - 16f && base.X < camera.X + 320f + 16f)
             {
-                return Y < camera.Y + 180f + 16f;
+                return base.Y < camera.Y + 180f + 16f;
             }
             return false;
         }
@@ -410,37 +409,42 @@ namespace Celeste.Mod.XaphanHelper.Entities
         {
             if (!preventCollision)
             {
-                if (player != null && (!UpsideDown ? player.Speed.Y >= 0 : true))
+                if (player != null)
                 {
-                    float verticalMargin = Math.Abs(player.Speed.Y) * Engine.DeltaTime + 4f;
                     if (!UpsideDown)
                     {
-                        bool wasNearOrAbove = float.IsNaN(previousPlayerBottom) || previousPlayerBottom <= Top + verticalMargin;
-                        bool isNear = player.Bottom <= Top + verticalMargin;
-                        if (player.Bottom <= Top + (4 + verticalMargin))
+                        if (CanJumpThrough)
                         {
-                            Collidable = isNear || (wasNearOrAbove && player.Speed.Y >= 0f);
+                            if (player.Bottom <= Top + 2)
+                            {
+                                Collidable = true;
+                            }
+                            else
+                            {
+                                Collidable = false;
+                            }
                         }
                         else
                         {
-                            Collidable = false;
+                            Collidable = true;
                         }
                     }
                     else
                     {
-                        bool wasNearOrBelow = float.IsNaN(previousPlayerTop) || previousPlayerTop >= Bottom - verticalMargin;
-                        bool isNear = player.Top >= Bottom - verticalMargin;
-                        if (player.Top >= Bottom - verticalMargin)
+                        if (CanJumpThrough)
                         {
-                            if (CollideCheck(player))
+                            if (player.Top >= Bottom)
                             {
-                                player.Top = Bottom;
+                                Collidable = true;
                             }
-                            Collidable = isNear || (wasNearOrBelow && player.Speed.Y <= 0f);
+                            else
+                            {
+                                Collidable = false;
+                            }
                         }
                         else
                         {
-                            Collidable = false;
+                            Collidable = true;
                         }
                     }
                 }
@@ -453,14 +457,12 @@ namespace Celeste.Mod.XaphanHelper.Entities
             {
                 Collidable = false;
             }
-            previousPlayerBottom = player?.Bottom ?? 0;
-            previousPlayerTop = player?.Top ?? 0;
         }
 
         // Remove debug render
         public override void DebugRender(Camera camera)
         {
-            //if (XaphanModuleSettings.ShowCompleteSlopesHitboxes)
+            if (XaphanModuleSettings.ShowCompleteSlopesHitboxes)
             {
                 base.DebugRender(camera);
             }
