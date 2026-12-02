@@ -116,6 +116,12 @@ namespace Celeste.Mod.XaphanHelper.Entities
                     indicator.OnPlayer(player);
                 }
             }
+            if (player.StateMachine.State == Player.StRedDash)
+            {
+                player.StateMachine.State = Player.StNormal;
+                player.Speed = Vector2.Zero;
+                return DashCollisionResults.Ignore;
+            }
             return DashCollisionResults.NormalCollision;
         }
 
