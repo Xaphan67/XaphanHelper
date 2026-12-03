@@ -104,6 +104,8 @@ namespace Celeste.Mod.XaphanHelper.Entities
 
         private static FieldInfo LevelExitSession = typeof(LevelExit).GetField("session", BindingFlags.Instance | BindingFlags.NonPublic);
 
+        private static FieldInfo PlayerHoldCannotDuck = typeof(Player).GetField("holdCannotDuck", BindingFlags.Instance | BindingFlags.NonPublic);
+
         public Drone(Vector2 position, Player player) : base(position)
         {
             Tag = Tags.Persistent;
@@ -147,6 +149,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
             On.Celeste.Holdable.Update += OnHoldableUpdate;
             On.Celeste.Player.Die += OnCelestePlayerDie;
             On.Celeste.Player.Jump += OnPlayerjump;
+            On.Celeste.Player.Update += OnPlayerUpdate;
             On.Celeste.Player.Throw += OnPlayerThrow;
             On.Celeste.Player.Drop += OnPlayerDrop;
             On.Celeste.Level.LoadLevel += OnLevelLoadLevel;
@@ -265,7 +268,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                 }
                 else
                 {
-                    if ((bool)PlayerOnGround.GetValue(self) && self.OnSafeGround)
+                    if ((bool)PlayerOnGround.GetValue(self) && self.OnSafeGround && self.Scene.CollideCheck<Platform>(self.BottomCenter))
                     {
                         Input.Rumble(RumbleStrength.Strong, RumbleLength.Short);
                         self.Holding.Release(Vector2.UnitX * (float)self.Facing);
@@ -277,6 +280,15 @@ namespace Celeste.Mod.XaphanHelper.Entities
             }
         }
 
+        private static void OnPlayerUpdate(On.Celeste.Player.orig_Update orig, Player self)
+        {
+            if (self.Holding == Hold && !self.Scene.CollideCheck<Platform>(self.BottomCenter))
+            {
+                PlayerHoldCannotDuck.SetValue(self, true);
+            }
+            orig(self);
+        }
+
         private static void OnPlayerDrop(On.Celeste.Player.orig_Drop orig, Player self)
         {
             if (self.Holding != Hold)
@@ -285,14 +297,9 @@ namespace Celeste.Mod.XaphanHelper.Entities
             }
             else
             {
-                if (self.Holding != null)
+                if (self.Holding != null && self.Scene.CollideCheck<Platform>(self.BottomCenter))
                 {
-                    Input.Rumble(RumbleStrength.Light, RumbleLength.Short);
-                    self.Holding.Release(Vector2.UnitX * (float)self.Facing);
-                    self.Speed.X += 80f * (0 - self.Facing);
-                    self.Play("event:/char/madeline/crystaltheo_throw");
-                    self.Sprite.Play("throw");
-                    self.Holding = null;
+                    orig(self);
                 }
             }
         }
@@ -341,6 +348,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
             On.Celeste.Holdable.Update -= OnHoldableUpdate;
             On.Celeste.Player.Die -= OnCelestePlayerDie;
             On.Celeste.Player.Jump -= OnPlayerjump;
+            On.Celeste.Player.Update -= OnPlayerUpdate;
             On.Celeste.Player.Throw -= OnPlayerThrow;
             On.Celeste.Player.Drop -= OnPlayerDrop;
             On.Celeste.Level.LoadLevel -= OnLevelLoadLevel;

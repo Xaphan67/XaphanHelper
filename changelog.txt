@@ -1,6 +1,8 @@
 Version 1.0.81 :
 - Slopes adjustments from version 1.0.80 are now only effective for slopes added to maps with this version of the helper, to prevent the adjustments to break old TASes
 - Added a 0.05s delay when pushing the Open Map button before the map open, to prevent a bug allowing to open the map at the same time as other interfaces
+- The Remote Drone cannot be used while too close of an edge, to prevent its respawn in mid-air, leading in a softlock when this cause it to immediately die
+- The Remote Drone can now be neutral dropped
 - Fixed a bug giving the player every upgrade at the end of a boss fight in The Secret Of Celeste Mountain
 - Fixed a bug giving the player infinite dashes during a boss fight replay in some circumstances in The Secret Of Celeste Mountain
 - Fixed a bug spawning wrong refill types in boss fights in The Secret Of Celeste Mountain
