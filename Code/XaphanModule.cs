@@ -3908,36 +3908,7 @@ namespace Celeste.Mod.XaphanHelper
                 string room = self.Session.Level;
                 if (self.CanPause && (self.CanRetry || PlayerIsControllingRemoteDrone()) && player != null && player.StateMachine.State == Player.StNormal && player.Speed == Vector2.Zero && !self.Session.GetFlag("In_bossfight") && player.OnSafeGround && ModSettings.OpenMap.Pressed && !self.Session.GetFlag("Map_Opened"))
                 {
-                    if (self.Session.Area.LevelSet == "Xaphan/0" && SoCMVersion >= new Version(3, 0, 0) && self.Tracker.GetEntity<Popup>() is Popup popup && popup.PopupRoutine.Active && popup.renderLorebook)
-                    {
-                        player.StateMachine.State = Player.StDummy;
-                        player.DummyAutoAnimate = false;
-                        if (!player.Sprite.CurrentAnimationID.Contains("idle") && !player.Sprite.CurrentAnimationID.Contains("edge"))
-                        {
-                            player.Sprite.Play("idle");
-                        }
-                        self.Add(new LorebookScreen(self, false, popup.LorebookData));
-                    }
-                    else if (useIngameMap && ModSaveData.VisitedRooms.Contains(Prefix + "/Ch" + chapterIndex + "/" + room) && CanOpenMap(self))
-                    {
-                        player.StateMachine.State = Player.StDummy;
-                        player.DummyAutoAnimate = false;
-                        if (!player.Sprite.CurrentAnimationID.Contains("idle") && !player.Sprite.CurrentAnimationID.Contains("edge"))
-                        {
-                            player.Sprite.Play("idle");
-                        }
-                        self.Add(new MapScreen(self, false));
-                    }
-                    else if (useUpgrades && !DisableStatusScreen)
-                    {
-                        player.StateMachine.State = Player.StDummy;
-                        player.DummyAutoAnimate = false;
-                        if (!player.Sprite.CurrentAnimationID.Contains("idle") && !player.Sprite.CurrentAnimationID.Contains("edge"))
-                        {
-                            player.Sprite.Play("idle");
-                        }
-                        self.Add(new StatusScreen(self, false));
-                    }
+                    player.Add(new Coroutine(OpenMenu(player, self, Prefix, chapterIndex, room)));
                 }
             }
 
@@ -4437,6 +4408,44 @@ namespace Celeste.Mod.XaphanHelper
 
                 SaveUpdater.RemoveUpgrades();
                 SaveUpdater.GiveUpgrades();
+            }
+        }
+
+        private IEnumerator OpenMenu(Player player, Level level, string prefix, int chapterIndex, string room)
+        {
+            yield return 0.05f;
+            if (player.StateMachine.State == Player.StNormal)
+            {
+                if (level.Session.Area.LevelSet == "Xaphan/0" && SoCMVersion >= new Version(3, 0, 0) && level.Tracker.GetEntity<Popup>() is Popup popup && popup.PopupRoutine.Active && popup.renderLorebook)
+                {
+                    player.StateMachine.State = Player.StDummy;
+                    player.DummyAutoAnimate = false;
+                    if (!player.Sprite.CurrentAnimationID.Contains("idle") && !player.Sprite.CurrentAnimationID.Contains("edge"))
+                    {
+                        player.Sprite.Play("idle");
+                    }
+                    level.Add(new LorebookScreen(level, false, popup.LorebookData));
+                }
+                else if (useIngameMap && ModSaveData.VisitedRooms.Contains(prefix + "/Ch" + chapterIndex + "/" + room) && CanOpenMap(level))
+                {
+                    player.StateMachine.State = Player.StDummy;
+                    player.DummyAutoAnimate = false;
+                    if (!player.Sprite.CurrentAnimationID.Contains("idle") && !player.Sprite.CurrentAnimationID.Contains("edge"))
+                    {
+                        player.Sprite.Play("idle");
+                    }
+                    level.Add(new MapScreen(level, false));
+                }
+                else if (useUpgrades && !DisableStatusScreen)
+                {
+                    player.StateMachine.State = Player.StDummy;
+                    player.DummyAutoAnimate = false;
+                    if (!player.Sprite.CurrentAnimationID.Contains("idle") && !player.Sprite.CurrentAnimationID.Contains("edge"))
+                    {
+                        player.Sprite.Play("idle");
+                    }
+                    level.Add(new StatusScreen(level, false));
+                }
             }
         }
 
