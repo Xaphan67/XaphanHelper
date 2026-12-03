@@ -1465,7 +1465,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                         iconYPos++;
                     }
 
-                    if (!InGameMapControllerData.HideUpgradeProgress && TotalStaminaUpgrades != 0 && (CurrentStaminaUpgrades != 0 || PowerGripUnlocked))
+                    if (!InGameMapControllerData.HideUpgradeProgress && TotalStaminaUpgrades != 0 && PowerGripUnlocked)
                     {
                         string StaminaUpgradeDisplay = (CurrentStaminaUpgrades + "/" + TotalStaminaUpgrades).ToString();
                         for (int i = 0; i < StaminaUpgradeDisplay.Length; i++)
@@ -1487,8 +1487,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                         valueWidth = 0;
                         iconYPos++;
                     }
-
-                    if (!InGameMapControllerData.HideUpgradeProgress && TotalDroneFireRateUpgrades != 0 && (CurrentDroneFireRateUpgrades != 0 || RemoteDroneUnlocked))
+                    if (!InGameMapControllerData.HideUpgradeProgress && TotalDroneFireRateUpgrades != 0 && RemoteDroneUnlocked)
                     {
                         string FireRateUpgradeDisplay = (CurrentDroneFireRateUpgrades + "/" + TotalDroneFireRateUpgrades).ToString();
                         for (int i = 0; i < FireRateUpgradeDisplay.Length; i++)
@@ -1511,7 +1510,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                         iconYPos++;
                     }
 
-                    if (!InGameMapControllerData.HideUpgradeProgress && TotalDroneMissilesUpgrades != 0 && (CurrentDroneMissilesUpgrades != 0 || MissilesModuleUnlocked))
+                    if (!InGameMapControllerData.HideUpgradeProgress && TotalDroneMissilesUpgrades != 0 && MissilesModuleUnlocked)
                     {
                         string DroneMissilesUpgradeDisplay = (CurrentDroneMissilesUpgrades + "/" + TotalDroneMissilesUpgrades).ToString();
                         for (int i = 0; i < DroneMissilesUpgradeDisplay.Length; i++)
@@ -1534,7 +1533,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                         iconYPos++;
                     }
 
-                    if (!InGameMapControllerData.HideUpgradeProgress && TotalDroneSuperMissilesUpgrades != 0 && (CurrentDroneSuperMissilesUpgrades != 0 || SuperMissilesModuleUnlocked))
+                    if (!InGameMapControllerData.HideUpgradeProgress && TotalDroneSuperMissilesUpgrades != 0 && SuperMissilesModuleUnlocked)
                     {
                         string DroneSuperMissilesUpgradeDisplay = (CurrentDroneSuperMissilesUpgrades + "/" + TotalDroneSuperMissilesUpgrades).ToString();
                         for (int i = 0; i < DroneSuperMissilesUpgradeDisplay.Length; i++)
@@ -1755,7 +1754,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                             iconYPos++;
                         }
 
-                        if (!InGameMapControllerData.HideUpgradeProgress && SubAreaTotalStaminaUpgrades != 0 && (CurrentStaminaUpgrades != 0 || PowerGripUnlocked))
+                        if (!InGameMapControllerData.HideUpgradeProgress && SubAreaTotalStaminaUpgrades != 0 && PowerGripUnlocked)
                         {
                             string StaminaUpgradeDisplay = (SubAreaCurrentStaminaUpgrades + "/" + SubAreaTotalStaminaUpgrades).ToString();
                             for (int i = 0; i < StaminaUpgradeDisplay.Length; i++)
@@ -1777,8 +1776,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                             valueWidth = 0;
                             iconYPos++;
                         }
-
-                        if (!InGameMapControllerData.HideUpgradeProgress && SubAreaTotalDroneFireRateUpgrades != 0 && (CurrentDroneFireRateUpgrades != 0 || RemoteDroneUnlocked))
+                        if (!InGameMapControllerData.HideUpgradeProgress && SubAreaTotalDroneFireRateUpgrades != 0 && RemoteDroneUnlocked)
                         {
                             string FireRateUpgradeDisplay = (SubAreaCurrentDroneFireRateUpgrades + "/" + SubAreaTotalDroneFireRateUpgrades).ToString();
                             for (int i = 0; i < FireRateUpgradeDisplay.Length; i++)
@@ -1801,7 +1799,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                             iconYPos++;
                         }
 
-                        if (!InGameMapControllerData.HideUpgradeProgress && SubAreaTotalDroneMissilesUpgrades != 0 && (CurrentDroneMissilesUpgrades != 0 || MissilesModuleUnlocked))
+                        if (!InGameMapControllerData.HideUpgradeProgress && SubAreaTotalDroneMissilesUpgrades != 0 && MissilesModuleUnlocked)
                         {
                             string DroneMissilesUpgradeDisplay = (SubAreaCurrentDroneMissilesUpgrades + "/" + SubAreaTotalDroneMissilesUpgrades).ToString();
                             for (int i = 0; i < DroneMissilesUpgradeDisplay.Length; i++)
@@ -1824,7 +1822,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                             iconYPos++;
                         }
 
-                        if (!InGameMapControllerData.HideUpgradeProgress && SubAreaTotalDroneSuperMissilesUpgrades != 0 && (CurrentDroneSuperMissilesUpgrades != 0 || SuperMissilesModuleUnlocked))
+                        if (!InGameMapControllerData.HideUpgradeProgress && SubAreaTotalDroneSuperMissilesUpgrades != 0 && SuperMissilesModuleUnlocked)
                         {
                             string DroneSuperMissilesUpgradeDisplay = (SubAreaCurrentDroneSuperMissilesUpgrades + "/" + SubAreaTotalDroneSuperMissilesUpgrades).ToString();
                             for (int i = 0; i < DroneSuperMissilesUpgradeDisplay.Length; i++)

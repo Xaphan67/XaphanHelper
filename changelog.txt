@@ -5,6 +5,7 @@ Version 1.0.81 :
 - Fixed a bug giving the player infinite dashes during a boss fight replay in some circumstances in The Secret Of Celeste Mountain
 - Fixed a bug spawning wrong refill types in boss fights in The Secret Of Celeste Mountain
 - Fixed a bug preventing Red Boosters to stop boosting the player when colliding with a Break Block
+- Fixed a crash when openning the In-game map if the player collected a ressource for an upgrade they did not have unlocked yet and the Map Progress Display was shown
 
 Version 1.0.80 :
 - Added Custom Crumble Block
