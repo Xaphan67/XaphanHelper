@@ -534,7 +534,10 @@ namespace Celeste.Mod.XaphanHelper.Entities
                 }
                 else
                 {
-                    player.Dashes += 1;
+                    if (player.Dashes < player.MaxDashes)
+                    {
+                        player.Dashes += 1;
+                    }
                 }
             }
         }
