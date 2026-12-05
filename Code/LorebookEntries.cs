@@ -602,7 +602,7 @@ namespace Celeste.Mod.XaphanHelper
                     flag: "AncientText_A-26",
                     subCategoryID: "log3",
                     code: true,
-                    dialogID: "Xaphan_Ch0_Text_A"
+                    pages: 2
                 ));
             }
 
