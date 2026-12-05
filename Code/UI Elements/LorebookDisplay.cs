@@ -386,15 +386,31 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                                 {
                                     text = Dialog.Get(display.Text[CurrentPage].Trim()).Replace("{n}", " ");
                                 }
-                                Text = FancyText.Parse(text, 1390, 5);
+
                                 if (display.Code)
+                                {
+                                    string[] array = text.Split(',');
+                                    text = null;
+                                    for (int i = 0; i < array.Length; i++)
+                                    {
+                                        if (int.TryParse(array[i], out int ascii))
+                                        {
+                                            text += (char)ascii;
+                                        }
+                                    }
+                                }
+                                Text = FancyText.Parse(text, 1390, 5);
+                                if (display.Code && CurrentPage == 0)
                                 {
                                     foreach (FancyText.Node node in Text.Nodes)
                                     {
                                         if (node.GetType() == typeof(FancyText.Char))
                                         {
                                             FancyText.Char letter = (FancyText.Char)node;
-                                            letter.Character = Utils.GetLetter((char)letter.Character);
+                                            if (CurrentPage == 0)
+                                            {
+                                                letter.Character = Utils.GetLetter((char)letter.Character);
+                                            }
                                         }
                                     }
                                     Utils.RecalculateTextPositions(Text);
