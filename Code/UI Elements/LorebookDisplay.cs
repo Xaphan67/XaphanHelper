@@ -407,10 +407,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                                         if (node.GetType() == typeof(FancyText.Char))
                                         {
                                             FancyText.Char letter = (FancyText.Char)node;
-                                            if (CurrentPage == 0)
-                                            {
-                                                letter.Character = Utils.GetLetter((char)letter.Character);
-                                            }
+                                            letter.Character = Utils.GetLetter((char)letter.Character);
                                         }
                                     }
                                     Utils.RecalculateTextPositions(Text);
