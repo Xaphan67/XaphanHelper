@@ -387,7 +387,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                                     text = Dialog.Get(display.Text[CurrentPage].Trim()).Replace("{n}", " ");
                                 }
 
-                                if (display.Code)
+                                if (display.Code && CurrentPage != 0)
                                 {
                                     string[] array = text.Split(',');
                                     text = null;
