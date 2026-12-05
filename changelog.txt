@@ -1,6 +1,7 @@
 Version 1.0.82 :
 - Fixed a bug allowing Custom Crystals to give the player more dashes than their current maximum dashes
 - Fixed a bug preventing players to neutral drop some holdables entities after fast falling
+- Fixed a bug preventing some slopes to be non-collidable when using vertical pipes in The Secret of Celeste Mountain
 
 Version 1.0.81 :
 - Slopes adjustments from version 1.0.80 are now only effective for slopes added with this version of the helper, to prevent the adjustments breaking old TASes

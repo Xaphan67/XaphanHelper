@@ -334,7 +334,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
                     blocker.RemoveSelf();
                 }
             }
-            foreach (PlayerPlatform platform in SceneAs<Level>().Tracker.GetEntities<PlayerPlatform>())
+            foreach (PlayerPlatformNew platform in SceneAs<Level>().Tracker.GetEntities<PlayerPlatformNew>())
             {
                 platform.TurnOffCollision(true);
             }
@@ -372,7 +372,7 @@ namespace Celeste.Mod.XaphanHelper.Entities
             {
                 timerDisplay.StopTimer(false, true);
             }
-            foreach (PlayerPlatform platform in SceneAs<Level>().Tracker.GetEntities<PlayerPlatform>())
+            foreach (PlayerPlatformNew platform in SceneAs<Level>().Tracker.GetEntities<PlayerPlatformNew>())
             {
                 platform.TurnOffCollision(false);
             }
