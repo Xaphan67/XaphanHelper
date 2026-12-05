@@ -387,16 +387,13 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                                     text = Dialog.Get(display.Text[CurrentPage].Trim()).Replace("{n}", " ");
                                 }
 
-                                if (display.Code && CurrentPage != 0)
+                                if (display.Code)
                                 {
                                     string[] array = text.Split(',');
                                     text = null;
                                     for (int i = 0; i < array.Length; i++)
                                     {
-                                        if (int.TryParse(array[i], out int ascii))
-                                        {
-                                            text += (char)ascii;
-                                        }
+                                        text += int.TryParse(array[i], out int ascii) ? (char)ascii : array[i];
                                     }
                                 }
                                 Text = FancyText.Parse(text, 1390, 5);
