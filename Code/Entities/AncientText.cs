@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
+using System.Text;
 using Celeste.Mod.Entities;
 using Celeste.Mod.XaphanHelper.Components;
 using Microsoft.Xna.Framework;
@@ -72,18 +74,30 @@ namespace Celeste.Mod.XaphanHelper.Entities
                 base.Added(scene);
                 int row = 0;
                 int col = 0;
-                foreach (char letter in Dialog.Get(DialogID))
+
+                // Forces to use the english translation for the in-game text, except if current language is french
+                // Allows chinese to display english text in-game but chinese text in the lorebook
+                string lang = Dialog.Language.Id != "french" ? "english" : "french";
+                string[] dialog = Dialog.Get(DialogID, Dialog.Languages[lang]).Replace("{break}", "").Split(',');
+
+                foreach (string part in dialog)
                 {
-                    if (previousLetter != '{' && !skipLetter)
+                    string trimedPart = part.Trim().ToUpper();
+                    if (int.TryParse(trimedPart, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out int codePoint) && codePoint >= 0 && codePoint <= 0x10FFFF)
                     {
-                        if (letter == ' ')
+                        if (trimedPart == "0020")
                         {
                             col += 4;
-
                         }
-                        else if (letter != '{')
+                        else if (trimedPart == "000A" || trimedPart == "0010")
                         {
-                            Sprite sprite = new(GFX.Game, "objects/Xaphan/AncientText/symbols/" + letter);
+                            LinesLength.Add(col);
+                            row += 8;
+                            col = 0;
+                        }
+                        else
+                        {
+                            Sprite sprite = new(GFX.Game, "objects/Xaphan/AncientText/symbols/" + Utils.GetLetter((char)codePoint, true));
                             sprite.Add("letter", "", 0);
                             sprite.Color = Tint;
                             sprite.Position += new Vector2(col, row);
@@ -94,19 +108,8 @@ namespace Celeste.Mod.XaphanHelper.Entities
                     }
                     else
                     {
-                        skipLetter = true;
-                        if (letter == 'n')
-                        {
-                            LinesLength.Add(col);
-                            row += 8;
-                            col = 0;
-                        }
-                        else if (letter == '}')
-                        {
-                            skipLetter = false;
-                        }
+                        Logger.Log(LogLevel.Warn, "XaphanHelper", $"Invalid codePoint : '{part}' in {DialogID}");
                     }
-                    previousLetter = letter;
                 }
                 LinesLength.Add(col);
 

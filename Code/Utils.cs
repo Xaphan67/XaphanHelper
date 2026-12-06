@@ -92,18 +92,14 @@ namespace Celeste.Mod.XaphanHelper
             return color;
         }
 
-        public static char GetLetter(char c)
+        public static char GetLetter(char c, bool after = false)
         {
             char result = ' ';
             if (char.IsLetter(c))
             {
                 bool upper = char.IsUpper(c);
                 char baseChar = upper ? 'A' : 'a';
-                int position = (c - baseChar - 10) % 26;
-                if (position < 0)
-                {
-                    position += 26;
-                }
+                int position = (c - baseChar + (after ? 10 : -10) + 26) % 26;
                 result = (char)(baseChar + position);
             }
             else
@@ -111,55 +107,6 @@ namespace Celeste.Mod.XaphanHelper
                 result = c;
             }
             return result;
-        }
-
-        public static void RecalculateTextPositions(FancyText.Text text)
-        {
-            PixelFontSize size = text.Font.Get(text.BaseSize);
-            float currentPosition = 0f;
-            List<FancyText.Char> currentLineChars = new();
-
-            void FlushLine()
-            {
-                float lineWidth = currentPosition;
-                foreach (FancyText.Char c in currentLineChars)
-                {
-                    c.LineWidth = lineWidth;
-                }
-                currentLineChars.Clear();
-                currentPosition = 0f;
-            }
-
-            for (int i = 0; i < text.Nodes.Count; i++)
-            {
-                FancyText.Node node = text.Nodes[i];
-
-                if (node is FancyText.NewLine || node is FancyText.NewPage)
-                {
-                    FlushLine();
-                    continue;
-                }
-
-                if (node is FancyText.Char c)
-                {
-                    var fontChar = size.Get(c.Character);
-                    if (fontChar == null)
-                    {
-                        continue;
-                    }
-                    c.Position = currentPosition;
-                    currentLineChars.Add(c);
-                    currentPosition += fontChar.XAdvance * c.Scale;
-                    if (i + 1 < text.Nodes.Count && text.Nodes[i + 1] is FancyText.Char next)
-                    {
-                        if (fontChar.Kerning.TryGetValue(next.Character, out int kerning))
-                        {
-                            currentPosition += kerning * c.Scale;
-                        }
-                    }
-                }
-            }
-            FlushLine();
         }
     }
 }

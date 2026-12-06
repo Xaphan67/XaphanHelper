@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Globalization;
 using Celeste.Mod.XaphanHelper.Data;
 using Microsoft.Xna.Framework;
 using Monocle;
@@ -386,19 +387,30 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                                 {
                                     text = Dialog.Get(display.Text[CurrentPage].Trim()).Replace("{n}", " ");
                                 }
-                                Text = FancyText.Parse(text, 1390, 5);
-                                if (display.Code)
+
+                                if (display.DialogId != null && display.Code)
                                 {
-                                    foreach (FancyText.Node node in Text.Nodes)
+                                    string decoded = "";
+                                    foreach (string part in text.Replace("{break}", "").Split(','))
                                     {
-                                        if (node.GetType() == typeof(FancyText.Char))
+                                        string trimedPart = part.Trim().ToUpper();
+                                        if (trimedPart == "000A" || trimedPart == "0010")
                                         {
-                                            FancyText.Char letter = (FancyText.Char)node;
-                                            letter.Character = Utils.GetLetter((char)letter.Character);
+                                            decoded += "{n}";
+                                            continue;
+                                        }
+                                        if (int.TryParse(trimedPart, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out int codePoint) && codePoint >= 0 && codePoint <= 0x10FFFF)
+                                        {
+                                            decoded += char.ConvertFromUtf32(codePoint);
+                                        }
+                                        else
+                                        {
+                                            Logger.Log(LogLevel.Warn, "XaphanHelper", $"Invalid codePoint : '{part}' in {display.DialogId}");
                                         }
                                     }
-                                    Utils.RecalculateTextPositions(Text);
+                                    text = decoded;
                                 }
+                                Text = FancyText.Parse(text, 1390, 5);
                                 Picture = display.Picture;
                                 Sprite = new Sprite(GFX.Gui, Picture);
                                 Sprite.AddLoop("picture", "", 0.05f);
