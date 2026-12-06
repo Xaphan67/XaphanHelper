@@ -280,7 +280,6 @@ namespace Celeste.Mod.XaphanHelper.Entities
             On.Celeste.MoveBlock.Update += MoveBlockOnUpdate;
             On.Celeste.Player.Update += modPlayerUpdate;
             IL.Celeste.Player.NormalUpdate += ilPlayerNormalUpdate;
-            Everest.Events.Level.OnLoadEntity += OnLoadEntity;
         }
 
         private static bool onActorTrySquishWiggle(On.Celeste.Actor.orig_TrySquishWiggle_CollisionData_int_int orig, Actor self, CollisionData data, int wiggleX, int wiggleY)
@@ -311,18 +310,6 @@ namespace Celeste.Mod.XaphanHelper.Entities
             On.Celeste.MoveBlock.Update -= MoveBlockOnUpdate;
             On.Celeste.Player.Update -= modPlayerUpdate;
             IL.Celeste.Player.NormalUpdate -= ilPlayerNormalUpdate;
-            Everest.Events.Level.OnLoadEntity -= OnLoadEntity;
-        }
-
-        private static bool OnLoadEntity(Level level, LevelData levelData, Vector2 offset, EntityData entityData)
-        {
-            // Force new slopes in SoCM
-            if (entityData.Name == "XaphanHelper/Slope" && level.Session.Area.LevelSet == "Xaphan/0")
-            {
-                level.Add(new SlopeNew(entityData, offset));
-                return true;
-            }
-            return false;
         }
 
         private static bool onActorMoveH(On.Celeste.Actor.orig_MoveH orig, Actor self, float moveH, Collision onCollide, Solid pusher)
