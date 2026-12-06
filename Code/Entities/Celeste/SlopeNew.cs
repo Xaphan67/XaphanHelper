@@ -280,11 +280,11 @@ namespace Celeste.Mod.XaphanHelper.Entities
             }
             if (string.IsNullOrEmpty(Directory))
             {
-                Directory = "objects/XaphanHelper/SlopeNew";
+                Directory = "objects/XaphanHelper/Slope";
             }
             if (string.IsNullOrEmpty(FlagDirectory))
             {
-                FlagDirectory = "objects/XaphanHelper/SlopeNew";
+                FlagDirectory = "objects/XaphanHelper/Slope";
             }
             Depth = -10003;
         }
