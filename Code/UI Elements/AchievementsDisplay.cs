@@ -227,7 +227,7 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                     medalIcon = GFX.Gui["achievements/medal"];
                     description = Dialog.Clean(data.Description);
                     medals = data.Medals.ToString();
-                    completionPercent = data.CurrentValue * 100 / data.MaxValue;
+                    completionPercent = Math.Min(100, data.CurrentValue * 100 / data.MaxValue);
                     completion = $"{Dialog.Clean("XaphanHelper_UI_Objective")} {data.CurrentValue} / {data.MaxValue} ({completionPercent}%)";
                 }
                 else

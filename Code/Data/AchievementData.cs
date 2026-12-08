@@ -46,5 +46,11 @@
             Hidden = hidden;
             ReqID = reqID;
         }
+
+        public AchievementData(string achievementID, int categoryID, string icon, string flag, StatsFlags.Progress progress, int medals, bool hidden = false, string reqID = null)
+            : this(achievementID, categoryID, icon, flag, progress.Current, progress.Total, medals, hidden, reqID)
+        {
+
+        }
     }
 }

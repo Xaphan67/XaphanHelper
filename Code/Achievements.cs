@@ -137,8 +137,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 0,
                 icon: "achievements/Xaphan/MapCheckmarkBronze",
                 flag: "XaphanHelper_StatFlag_MapCh0",
-                currentValue: StatsFlags.CurrentTiles[0],
-                maxValue: StatsFlags.TotalTiles[0],
+                progress: StatsFlags.AreaTilesProgress(0),
                 medals: 10
             ));
             list.Add(new AchievementData(
@@ -185,43 +184,12 @@ namespace Celeste.Mod.XaphanHelper
                 ));
             }
 
-            int currentTotalStrawberries = 0;
-            int currentTotalEnergyTanks = 0;
-            int currentTotalFireRateModules = 0;
-            int currentTotalMissiles = 0;
-            int currentTotalSuperMissiles = 0;
-            int maxTotalStrawberries = 0;
-            int maxTotalEnergyTanks = 0;
-            int maxTotalFireRateModules = 0;
-            int maxTotalMissiles = 0;
-            int maxTotalSuperMissiles = 0;
-
-            for (int i = (XaphanModule.SoCMVersion >= new Version(3, 1, 0) ? 0 : 1); i <= (XaphanModule.SoCMVersion >= new Version(3, 0, 0) ? 5 : 2); i++)
-            {
-                currentTotalStrawberries += StatsFlags.CurrentStrawberries[i];
-                currentTotalEnergyTanks += StatsFlags.CurrentEnergyTanks[i];
-                currentTotalFireRateModules += StatsFlags.CurrentFireRateModules[i];
-                currentTotalMissiles += StatsFlags.CurrentMissiles[i];
-                currentTotalSuperMissiles += StatsFlags.CurrentSuperMissiles[i];
-                maxTotalStrawberries += StatsFlags.TotalStrawberries[i];
-                maxTotalEnergyTanks += StatsFlags.TotalEnergyTanks[i];
-                maxTotalFireRateModules += StatsFlags.TotalFireRateModules[i];
-                maxTotalMissiles += StatsFlags.TotalMissiles[i];
-                maxTotalSuperMissiles += StatsFlags.TotalSuperMissiles[i];
-            }
-
-            int currentTotalCassettes = StatsFlags.cassetteCount;
-            int currentTotalASideHearts = StatsFlags.heartCount;
-            int maxTotalCassettes = SaveData.Instance.GetLevelSetStatsFor(SaveData.Instance.LevelSet).MaxCassettes;
-            int maxTotalASideHearts = StatsFlags.TotalASideHearts;
-
             list.Add(new AchievementData(
                 achievementID: "strwb",
                 categoryID: 0,
                 icon: "achievements/Xaphan/StrawberryCheckmarkSilver",
                 flag: "XaphanHelper_StatFlag_Strawberries",
-                currentValue: currentTotalStrawberries,
-                maxValue: maxTotalStrawberries,
+                progress: StatsFlags.StrawberriesProgress,
                 medals: 25
             ));
 
@@ -232,8 +200,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 0,
                     icon: "achievements/Xaphan/EnergyTankCheckmarkSilver",
                     flag: "XaphanHelper_StatFlag_EnergyTanks",
-                    currentValue: currentTotalEnergyTanks,
-                    maxValue: maxTotalEnergyTanks,
+                    progress: StatsFlags.EnergyTanksProgress,
                     medals: 25,
                     reqID: "upg2"
                 ));
@@ -242,8 +209,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 0,
                     icon: "achievements/Xaphan/FireRateModuleCheckmarkSilver",
                     flag: "XaphanHelper_StatFlag_FireRateModules",
-                    currentValue: currentTotalFireRateModules,
-                    maxValue: maxTotalFireRateModules,
+                    progress: StatsFlags.FireRateModulesProgress,
                     medals: 25,
                     reqID: "upg7"
                 ));
@@ -252,8 +218,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 0,
                     icon: "achievements/Xaphan/MissileSilver",
                     flag: "XaphanHelper_StatFlag_Missiles",
-                    currentValue: currentTotalMissiles,
-                    maxValue: maxTotalMissiles,
+                    progress: StatsFlags.MissilesProgress,
                     medals: 25,
                     reqID: "upg8"
                 ));
@@ -264,8 +229,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 0,
                 icon: "achievements/Xaphan/CassetteCheckmarkSilver",
                 flag: "XaphanHelper_StatFlag_Cassettes",
-                currentValue: currentTotalCassettes,
-                maxValue: maxTotalCassettes,
+                progress: StatsFlags.CassettesProgress,
                 medals: 25
             ));
             list.Add(new AchievementData(
@@ -273,8 +237,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 0,
                 icon: "achievements/Xaphan/HeartCheckmarkSilver",
                 flag: "XaphanHelper_StatFlag_Hearts",
-                currentValue: currentTotalASideHearts,
-                maxValue: maxTotalASideHearts,
+                progress: StatsFlags.HeartsProgress,
                 medals: 25
             ));
 
@@ -312,8 +275,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 0,
                     icon: "achievements/Xaphan/MapCheckmarkGold",
                     flag: "XaphanHelper_StatFlag_Map",
-                    currentValue: StatsFlags.CurrentTiles[0] + StatsFlags.CurrentTiles[1] + StatsFlags.CurrentTiles[2] + StatsFlags.CurrentTiles[3] + StatsFlags.CurrentTiles[4] + StatsFlags.CurrentTiles[5],
-                    maxValue: StatsFlags.TotalTiles[0] + StatsFlags.TotalTiles[1] + StatsFlags.TotalTiles[2] + StatsFlags.TotalTiles[3] + StatsFlags.TotalTiles[4] + StatsFlags.TotalTiles[5],
+                    progress: StatsFlags.TilesProgress,
                     medals: 50
                     ));
                 list.Add(new AchievementData(
@@ -321,8 +283,7 @@ namespace Celeste.Mod.XaphanHelper
                    categoryID: 0,
                    icon: "achievements/Xaphan/ItemsCheckmarkGold",
                    flag: "XaphanHelper_StatFlag_Items",
-                   currentValue: currentTotalStrawberries + currentTotalEnergyTanks + currentTotalFireRateModules + currentTotalMissiles + currentTotalSuperMissiles + currentTotalCassettes + currentTotalASideHearts + StatsFlags.CurrentUpgrades,
-                   maxValue: maxTotalStrawberries + maxTotalEnergyTanks + maxTotalFireRateModules + maxTotalMissiles + maxTotalSuperMissiles + maxTotalCassettes + maxTotalASideHearts + StatsFlags.TotalUpgrades,
+                   progress: StatsFlags.AllItemsProgress,
                    medals: 50
                 ));
                 list.Add(new AchievementData(
@@ -376,7 +337,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 1,
                 icon: "achievements/Xaphan/MapBronze",
                 flag: "XaphanHelper_StatFlag_MapCh1-0-Visited",
-                currentValue: StatsFlags.CurrentSubAreaTiles[1][0] > 0 ? 1 : 0,
+                currentValue: StatsFlags.SubAreaTilesProgress(1, 0).Current > 0 ? 1 : 0,
                 maxValue: 1,
                 medals: 5
             ));
@@ -385,7 +346,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 1,
                 icon: "achievements/Xaphan/MapBronze",
                 flag: "XaphanHelper_StatFlag_MapCh1-1-Visited",
-                currentValue: StatsFlags.CurrentSubAreaTiles[1][1] > 0 ? 1 : 0,
+                currentValue: StatsFlags.SubAreaTilesProgress(1, 1).Current > 0 ? 1 : 0,
                 maxValue: 1,
                 medals: 5
             ));
@@ -397,7 +358,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 1,
                     icon: "achievements/Xaphan/MapBronze",
                     flag: "XaphanHelper_StatFlag_MapCh1-2-Visited",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[1][2] > 0 ? 1 : 0,
+                    currentValue: StatsFlags.SubAreaTilesProgress(1, 2).Current > 0 ? 1 : 0,
                     maxValue: 1,
                     medals: 5
                 ));
@@ -408,8 +369,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 1,
                 icon: "achievements/Xaphan/MapCheckmarkBronze",
                 flag: "XaphanHelper_StatFlag_MapCh1-0",
-                currentValue: StatsFlags.CurrentSubAreaTiles[1][0],
-                maxValue: StatsFlags.TotalSubAreaTiles[1][0],
+                progress: StatsFlags.SubAreaTilesProgress(1, 0),
                 medals: 10,
                 reqID: "map1-0s"
             ));
@@ -418,8 +378,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 1,
                 icon: "achievements/Xaphan/MapCheckmarkBronze",
                 flag: "XaphanHelper_StatFlag_MapCh1-1",
-                currentValue: StatsFlags.CurrentSubAreaTiles[1][1],
-                maxValue: StatsFlags.TotalSubAreaTiles[1][1],
+                progress: StatsFlags.SubAreaTilesProgress(1, 1),
                 medals: 10,
                 reqID: "map1-1s"
             ));
@@ -431,8 +390,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 1,
                     icon: "achievements/Xaphan/MapCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_MapCh1-2",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[1][2],
-                    maxValue: StatsFlags.TotalSubAreaTiles[1][2],
+                    progress: StatsFlags.SubAreaTilesProgress(1, 2),
                     medals: 10,
                     reqID: "map1-2s"
                 ));
@@ -443,8 +401,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 1,
                 icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                 flag: "XaphanHelper_StatFlag_StrawberriesCh1-0",
-                currentValue: StatsFlags.CurrentSubAreaStrawberries[1][0],
-                maxValue: StatsFlags.TotalSubAreaStrawberries[1][0],
+                progress: StatsFlags.SubAreaStrawberriesProgress(1, 0),
                 medals: 10,
                 reqID: "map1-0s"
             ));
@@ -453,8 +410,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 1,
                 icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                 flag: "XaphanHelper_StatFlag_StrawberriesCh1-1",
-                currentValue: StatsFlags.CurrentSubAreaStrawberries[1][1],
-                maxValue: StatsFlags.TotalSubAreaStrawberries[1][1],
+                progress: StatsFlags.SubAreaStrawberriesProgress(1, 1),
                 medals: 10,
                 reqID: "map1-1s"
             ));
@@ -466,8 +422,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 1,
                     icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_StrawberriesCh1-2",
-                    currentValue: StatsFlags.CurrentSubAreaStrawberries[1][2],
-                    maxValue: StatsFlags.TotalSubAreaStrawberries[1][2],
+                    progress: StatsFlags.SubAreaStrawberriesProgress(1, 2),
                     medals: 10,
                     reqID: "map1-2s"
                 ));
@@ -478,8 +433,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 1,
                 icon: "achievements/Xaphan/MapCheckmarkSilver",
                 flag: "XaphanHelper_StatFlag_MapCh1",
-                currentValue: StatsFlags.CurrentTiles[1],
-                maxValue: StatsFlags.TotalTiles[1],
+                progress: StatsFlags.AreaTilesProgress(1),
                 medals: 15
             ));
             list.Add(new AchievementData(
@@ -487,8 +441,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 1,
                 icon: "achievements/Xaphan/StrawberryCheckmarkSilver",
                 flag: "XaphanHelper_StatFlag_StrawberriesCh1",
-                currentValue: StatsFlags.CurrentStrawberries[1],
-                maxValue: StatsFlags.TotalStrawberries[1],
+                progress: StatsFlags.AreaStrawberriesProgress(1),
                 medals: 15
             ));
             list.Add(new AchievementData(
@@ -623,7 +576,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 2,
                 icon: "achievements/Xaphan/MapBronze",
                 flag: "XaphanHelper_StatFlag_MapCh2-0-Visited",
-                currentValue: StatsFlags.CurrentSubAreaTiles[2][0] > 0 ? 1 : 0,
+                currentValue: StatsFlags.SubAreaTilesProgress(2, 0).Current > 0 ? 1 : 0,
                 maxValue: 1,
                 medals: 5
             ));
@@ -632,7 +585,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 2,
                 icon: "achievements/Xaphan/MapBronze",
                 flag: "XaphanHelper_StatFlag_MapCh2-1-Visited",
-                currentValue: StatsFlags.CurrentSubAreaTiles[2][1] > 0 ? 1 : 0,
+                currentValue: StatsFlags.SubAreaTilesProgress(2, 1).Current > 0 ? 1 : 0,
                 maxValue: 1,
                 medals: 5
             ));
@@ -641,7 +594,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 2,
                 icon: "achievements/Xaphan/MapBronze",
                 flag: "XaphanHelper_StatFlag_MapCh2-2-Visited",
-                currentValue: StatsFlags.CurrentSubAreaTiles[2][2] > 0 ? 1 : 0,
+                currentValue: StatsFlags.SubAreaTilesProgress(2, 2).Current > 0 ? 1 : 0,
                 maxValue: 1,
                 medals: 5
             ));
@@ -653,7 +606,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 2,
                     icon: "achievements/Xaphan/MapBronze",
                     flag: "XaphanHelper_StatFlag_MapCh2-3-Visited",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[2][3] > 0 ? 1 : 0,
+                    currentValue: StatsFlags.SubAreaTilesProgress(2, 3).Current > 0 ? 1 : 0,
                     maxValue: 1,
                     medals: 5
                 ));
@@ -664,8 +617,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 2,
                 icon: "achievements/Xaphan/MapCheckmarkBronze",
                 flag: "XaphanHelper_StatFlag_MapCh2-0",
-                currentValue: StatsFlags.CurrentSubAreaTiles[2][0],
-                maxValue: StatsFlags.TotalSubAreaTiles[2][0],
+                progress: StatsFlags.SubAreaTilesProgress(2, 0),
                 medals: 10,
                 reqID: "map2-0s"
             ));
@@ -674,8 +626,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 2,
                 icon: "achievements/Xaphan/MapCheckmarkBronze",
                 flag: "XaphanHelper_StatFlag_MapCh2-1",
-                currentValue: StatsFlags.CurrentSubAreaTiles[2][1],
-                maxValue: StatsFlags.TotalSubAreaTiles[2][1],
+                progress: StatsFlags.SubAreaTilesProgress(2, 1),
                 medals: 10,
                 reqID: "map2-1s"
             ));
@@ -684,8 +635,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 2,
                 icon: "achievements/Xaphan/MapCheckmarkBronze",
                 flag: "XaphanHelper_StatFlag_MapCh2-2",
-                currentValue: StatsFlags.CurrentSubAreaTiles[2][2],
-                maxValue: StatsFlags.TotalSubAreaTiles[2][2],
+                progress: StatsFlags.SubAreaTilesProgress(2, 2),
                 medals: 10,
                 reqID: "map2-2s"
             ));
@@ -697,8 +647,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 2,
                     icon: "achievements/Xaphan/MapCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_MapCh2-3",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[2][3],
-                    maxValue: StatsFlags.TotalSubAreaTiles[2][3],
+                    progress: StatsFlags.SubAreaTilesProgress(2, 3),
                     medals: 10,
                     reqID: "map2-3s"
                 ));
@@ -709,8 +658,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 2,
                 icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                 flag: "XaphanHelper_StatFlag_StrawberriesCh2-0",
-                currentValue: StatsFlags.CurrentSubAreaStrawberries[2][0],
-                maxValue: StatsFlags.TotalSubAreaStrawberries[2][0],
+                progress: StatsFlags.SubAreaStrawberriesProgress(2, 0),
                 medals: 10,
                 reqID: "map2-0s"
             ));
@@ -719,8 +667,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 2,
                 icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                 flag: "XaphanHelper_StatFlag_StrawberriesCh2-1",
-                currentValue: StatsFlags.CurrentSubAreaStrawberries[2][1],
-                maxValue: StatsFlags.TotalSubAreaStrawberries[2][1],
+                progress: StatsFlags.SubAreaStrawberriesProgress(2, 1),
                 medals: 10,
                 reqID: "map2-1s"
             ));
@@ -729,8 +676,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 2,
                 icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                 flag: "XaphanHelper_StatFlag_StrawberriesCh2-2",
-                currentValue: StatsFlags.CurrentSubAreaStrawberries[2][2],
-                maxValue: StatsFlags.TotalSubAreaStrawberries[2][2],
+                progress: StatsFlags.SubAreaStrawberriesProgress(2, 2),
                 medals: 10,
                 reqID: "map2-2s"
             ));
@@ -742,8 +688,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 2,
                     icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_StrawberriesCh2-3",
-                    currentValue: StatsFlags.CurrentSubAreaStrawberries[2][3],
-                    maxValue: StatsFlags.TotalSubAreaStrawberries[2][3],
+                    progress: StatsFlags.SubAreaStrawberriesProgress(2, 3),
                     medals: 10,
                     reqID: "map2-3s"
                 ));
@@ -754,8 +699,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 2,
                 icon: "achievements/Xaphan/MapCheckmarkSilver",
                 flag: "XaphanHelper_StatFlag_MapCh2",
-                currentValue: StatsFlags.CurrentTiles[2],
-                maxValue: StatsFlags.TotalTiles[2],
+                progress: StatsFlags.AreaTilesProgress(2),
                 medals: 15
             ));
             list.Add(new AchievementData(
@@ -763,8 +707,7 @@ namespace Celeste.Mod.XaphanHelper
                 categoryID: 2,
                 icon: "achievements/Xaphan/StrawberryCheckmarkSilver",
                 flag: "XaphanHelper_StatFlag_StrawberriesCh2",
-                currentValue: StatsFlags.CurrentStrawberries[2],
-                maxValue: StatsFlags.TotalStrawberries[2],
+                progress: StatsFlags.AreaStrawberriesProgress(2),
                 medals: 15
             ));
             list.Add(new AchievementData(
@@ -840,7 +783,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 3,
                     icon: "achievements/Xaphan/MapBronze",
                     flag: "XaphanHelper_StatFlag_MapCh3-0-Visited",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[3][0] > 0 ? 1 : 0,
+                    currentValue: StatsFlags.SubAreaTilesProgress(3, 0).Current > 0 ? 1 : 0,
                     maxValue: 1,
                     medals: 5
                 ));
@@ -852,7 +795,7 @@ namespace Celeste.Mod.XaphanHelper
                         categoryID: 3,
                         icon: "achievements/Xaphan/MapBronze",
                         flag: "XaphanHelper_StatFlag_MapCh3-1-Visited",
-                        currentValue: StatsFlags.CurrentSubAreaTiles[3][1] > 0 ? 1 : 0,
+                        currentValue: StatsFlags.SubAreaTilesProgress(3, 0).Current > 0 ? 1 : 0,
                         maxValue: 1,
                         medals: 5
                     ));
@@ -863,8 +806,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 3,
                     icon: "achievements/Xaphan/MapCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_MapCh3-0",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[3][0],
-                    maxValue: StatsFlags.TotalSubAreaTiles[3][0],
+                    progress: StatsFlags.SubAreaTilesProgress(3, 0),
                     medals: 10,
                     reqID: "map3-0s"
                 ));
@@ -876,8 +818,7 @@ namespace Celeste.Mod.XaphanHelper
                         categoryID: 3,
                         icon: "achievements/Xaphan/MapCheckmarkBronze",
                         flag: "XaphanHelper_StatFlag_MapCh3-1",
-                        currentValue: StatsFlags.CurrentSubAreaTiles[3][1],
-                        maxValue: StatsFlags.TotalSubAreaTiles[3][1],
+                        progress: StatsFlags.SubAreaTilesProgress(3, 1),
                         medals: 10,
                         reqID: "map3-1s"
                     ));
@@ -888,8 +829,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 3,
                     icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_StrawberriesCh3-0",
-                    currentValue: StatsFlags.CurrentSubAreaStrawberries[3][0],
-                    maxValue: StatsFlags.TotalSubAreaStrawberries[3][0],
+                    progress: StatsFlags.SubAreaStrawberriesProgress(3, 0),
                     medals: 10,
                     reqID: "map3-0s"
                 ));
@@ -901,8 +841,7 @@ namespace Celeste.Mod.XaphanHelper
                         categoryID: 3,
                         icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                         flag: "XaphanHelper_StatFlag_StrawberriesCh3-1",
-                        currentValue: StatsFlags.CurrentSubAreaStrawberries[3][1],
-                        maxValue: StatsFlags.TotalSubAreaStrawberries[3][1],
+                        progress: StatsFlags.SubAreaStrawberriesProgress(3, 1),
                         medals: 10,
                         reqID: "map3-1s"
                     ));
@@ -911,8 +850,7 @@ namespace Celeste.Mod.XaphanHelper
                         categoryID: 3,
                         icon: "achievements/Xaphan/MapCheckmarkSilver",
                         flag: "XaphanHelper_StatFlag_MapCh3",
-                        currentValue: StatsFlags.CurrentTiles[3],
-                        maxValue: StatsFlags.TotalTiles[3],
+                        progress: StatsFlags.AreaTilesProgress(3),
                         medals: 15
                     ));
                     list.Add(new AchievementData(
@@ -920,8 +858,7 @@ namespace Celeste.Mod.XaphanHelper
                         categoryID: 3,
                         icon: "achievements/Xaphan/StrawberryCheckmarkSilver",
                         flag: "XaphanHelper_StatFlag_StrawberriesCh3",
-                        currentValue: StatsFlags.CurrentStrawberries[3],
-                        maxValue: StatsFlags.TotalStrawberries[3],
+                        progress: StatsFlags.AreaStrawberriesProgress(3),
                         medals: 15
                     ));
                 }
@@ -942,7 +879,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 4,
                     icon: "achievements/Xaphan/MapBronze",
                     flag: "XaphanHelper_StatFlag_MapCh4-0-Visited",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[4][0] > 0 ? 1 : 0,
+                    currentValue: StatsFlags.SubAreaTilesProgress(4, 0).Current > 0 ? 1 : 0,
                     maxValue: 1,
                     medals: 5
                 ));
@@ -951,7 +888,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 4,
                     icon: "achievements/Xaphan/MapBronze",
                     flag: "XaphanHelper_StatFlag_MapCh4-1-Visited",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[4][1] > 0 ? 1 : 0,
+                    currentValue: StatsFlags.SubAreaTilesProgress(4, 1).Current > 0 ? 1 : 0,
                     maxValue: 1,
                     medals: 5
                 ));
@@ -960,7 +897,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 4,
                     icon: "achievements/Xaphan/MapBronze",
                     flag: "XaphanHelper_StatFlag_MapCh4-2-Visited",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[4][2] > 0 ? 1 : 0,
+                    currentValue: StatsFlags.SubAreaTilesProgress(4, 2).Current > 0 ? 1 : 0,
                     maxValue: 1,
                     medals: 5
                 ));
@@ -969,8 +906,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 4,
                     icon: "achievements/Xaphan/MapCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_MapCh4-0",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[4][0],
-                    maxValue: StatsFlags.TotalSubAreaTiles[4][0],
+                    progress: StatsFlags.SubAreaTilesProgress(4, 0),
                     medals: 10,
                     reqID: "map4-0s"
                 ));
@@ -979,8 +915,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 4,
                     icon: "achievements/Xaphan/MapCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_MapCh4-1",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[4][1],
-                    maxValue: StatsFlags.TotalSubAreaTiles[4][1],
+                    progress: StatsFlags.SubAreaTilesProgress(4, 1),
                     medals: 10,
                     reqID: "map4-1s"
                 ));
@@ -989,8 +924,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 4,
                     icon: "achievements/Xaphan/MapCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_MapCh4-2",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[4][2],
-                    maxValue: StatsFlags.TotalSubAreaTiles[4][2],
+                    StatsFlags.SubAreaTilesProgress(4, 2),
                     medals: 10,
                     reqID: "map4-2s"
                 ));
@@ -999,8 +933,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 4,
                     icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_StrawberriesCh4-0",
-                    currentValue: StatsFlags.CurrentSubAreaStrawberries[4][0],
-                    maxValue: StatsFlags.TotalSubAreaStrawberries[4][0],
+                    progress: StatsFlags.SubAreaStrawberriesProgress(4, 0),
                     medals: 10,
                     reqID: "map4-0s"
                 ));
@@ -1009,8 +942,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 4,
                     icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_StrawberriesCh4-1",
-                    currentValue: StatsFlags.CurrentSubAreaStrawberries[4][1],
-                    maxValue: StatsFlags.TotalSubAreaStrawberries[4][1],
+                    progress: StatsFlags.SubAreaStrawberriesProgress(4, 1),
                     medals: 10,
                     reqID: "map4-1s"
                 ));
@@ -1019,8 +951,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 4,
                     icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_StrawberriesCh4-2",
-                    currentValue: StatsFlags.CurrentSubAreaStrawberries[4][2],
-                    maxValue: StatsFlags.TotalSubAreaStrawberries[4][2],
+                    progress: StatsFlags.SubAreaStrawberriesProgress(4, 2),
                     medals: 10,
                     reqID: "map4-2s"
                 ));
@@ -1029,8 +960,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 4,
                     icon: "achievements/Xaphan/MapCheckmarkSilver",
                     flag: "XaphanHelper_StatFlag_MapCh4",
-                    currentValue: StatsFlags.CurrentTiles[4],
-                    maxValue: StatsFlags.TotalTiles[4],
+                    progress: StatsFlags.AreaTilesProgress(4),
                     medals: 15
                 ));
                 list.Add(new AchievementData(
@@ -1038,8 +968,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 4,
                     icon: "achievements/Xaphan/StrawberryCheckmarkSilver",
                     flag: "XaphanHelper_StatFlag_StrawberriesCh4",
-                    currentValue: StatsFlags.CurrentStrawberries[4],
-                    maxValue: StatsFlags.TotalStrawberries[4],
+                    progress: StatsFlags.AreaStrawberriesProgress(4),
                     medals: 15
                 ));
                 list.Add(new AchievementData(
@@ -1118,7 +1047,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/MapBronze",
                     flag: "XaphanHelper_StatFlag_MapCh5-0-Visited",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[5][0] > 0 ? 1 : 0,
+                    currentValue: StatsFlags.SubAreaTilesProgress(5, 0).Current > 0 ? 1 : 0,
                     maxValue: 1,
                     medals: 5
                 ));
@@ -1127,7 +1056,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/MapBronze",
                     flag: "XaphanHelper_StatFlag_MapCh5-1-Visited",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[5][1] > 0 ? 1 : 0,
+                    currentValue: StatsFlags.SubAreaTilesProgress(5, 1).Current > 0 ? 1 : 0,
                     maxValue: 1,
                     medals: 5
                 ));
@@ -1136,7 +1065,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/MapBronze",
                     flag: "XaphanHelper_StatFlag_MapCh5-2-Visited",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[5][2] > 0 ? 1 : 0,
+                    currentValue: StatsFlags.SubAreaTilesProgress(5, 2).Current > 0 ? 1 : 0,
                     maxValue: 1,
                     medals: 5
                 ));
@@ -1145,28 +1074,17 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/MapBronze",
                     flag: "XaphanHelper_StatFlag_MapCh5-3-Visited",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[5][3] > 0 ? 1 : 0,
+                    currentValue: StatsFlags.SubAreaTilesProgress(5, 3).Current > 0 ? 1 : 0,
                     maxValue: 1,
                     medals: 5
                 ));
-
-                int currentTotalLambertLogs = 0;
-
-                foreach (string flag in XaphanModule.ModSaveData.SavedFlags)
-                {
-                    if (flag.Contains("Xaphan/0") && (flag.Contains("V-Lore-00") || flag.Contains("V-Lore-01") || flag.Contains("V-Lore-02") || flag.Contains("W-Lore-00") || flag.Contains("W-Lore-01") || flag.Contains("X-Lore-00") || flag.Contains("Y-Lore-00")))
-                    {
-                        currentTotalLambertLogs++;
-                    }
-                }
 
                 list.Add(new AchievementData(
                     achievementID: "logs-0",
                     categoryID: 5,
                     icon: "achievements/Xaphan/Lambert",
                     flag: "XaphanHelper_StatFlag_LambertLogs",
-                    currentValue: currentTotalLambertLogs,
-                    maxValue: 7,
+                    progress: StatsFlags.LambertLogsProgress,
                     medals: 10,
                     hidden: true
                 ));
@@ -1175,8 +1093,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/MapCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_MapCh5-0",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[5][0],
-                    maxValue: StatsFlags.TotalSubAreaTiles[5][0],
+                    progress: StatsFlags.SubAreaTilesProgress(5, 0),
                     medals: 10,
                     reqID: "map5-0s"
                 ));
@@ -1185,8 +1102,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/MapCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_MapCh5-1",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[5][1],
-                    maxValue: StatsFlags.TotalSubAreaTiles[5][1],
+                    progress: StatsFlags.SubAreaTilesProgress(5, 1),
                     medals: 10,
                     reqID: "map5-1s"
                 ));
@@ -1195,8 +1111,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/MapCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_MapCh5-2",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[5][2],
-                    maxValue: StatsFlags.TotalSubAreaTiles[5][2],
+                    progress: StatsFlags.SubAreaTilesProgress(5, 2),
                     medals: 10,
                     reqID: "map5-2s"
                 ));
@@ -1205,8 +1120,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/MapCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_MapCh5-3",
-                    currentValue: StatsFlags.CurrentSubAreaTiles[5][3],
-                    maxValue: StatsFlags.TotalSubAreaTiles[5][3],
+                    progress: StatsFlags.SubAreaTilesProgress(5, 3),
                     medals: 10,
                     reqID: "map5-3s"
                 ));
@@ -1215,8 +1129,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_StrawberriesCh5-0",
-                    currentValue: StatsFlags.CurrentSubAreaStrawberries[5][0],
-                    maxValue: StatsFlags.TotalSubAreaStrawberries[5][0],
+                    progress: StatsFlags.SubAreaStrawberriesProgress(5, 0),
                     medals: 10,
                     reqID: "map5-0s"
                 ));
@@ -1225,8 +1138,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_StrawberriesCh5-1",
-                    currentValue: StatsFlags.CurrentSubAreaStrawberries[5][1],
-                    maxValue: StatsFlags.TotalSubAreaStrawberries[5][1],
+                    progress: StatsFlags.SubAreaStrawberriesProgress(5, 1),
                     medals: 10,
                     reqID: "map5-1s"
                 ));
@@ -1235,8 +1147,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/StrawberryCheckmarkBronze",
                     flag: "XaphanHelper_StatFlag_StrawberriesCh5-3",
-                    currentValue: StatsFlags.CurrentSubAreaStrawberries[5][3],
-                    maxValue: StatsFlags.TotalSubAreaStrawberries[5][3],
+                    progress: StatsFlags.SubAreaStrawberriesProgress(5, 3),
                     medals: 10,
                     reqID: "map5-3s"
                 ));
@@ -1245,8 +1156,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/MapCheckmarkSilver",
                     flag: "XaphanHelper_StatFlag_MapCh5",
-                    currentValue: StatsFlags.CurrentTiles[5],
-                    maxValue: StatsFlags.TotalTiles[5],
+                    progress: StatsFlags.AreaTilesProgress(5),
                     medals: 15
                 ));
                 list.Add(new AchievementData(
@@ -1254,8 +1164,7 @@ namespace Celeste.Mod.XaphanHelper
                     categoryID: 5,
                     icon: "achievements/Xaphan/StrawberryCheckmarkSilver",
                     flag: "XaphanHelper_StatFlag_StrawberriesCh5",
-                    currentValue: StatsFlags.CurrentStrawberries[5],
-                    maxValue: StatsFlags.TotalStrawberries[5],
+                    progress: StatsFlags.AreaStrawberriesProgress(5),
                     medals: 15
                 ));
 

@@ -21,6 +21,23 @@ namespace Celeste.Mod.XaphanHelper
             }
         }
 
+        public readonly struct Progress
+        {
+            public readonly int Current;
+
+            public readonly int Total;
+
+            public int Percentage => Total == 0 ? 0 : (int)(Current * 100f / Total);
+
+            public static Progress operator +(Progress a, Progress b) => new(a.Current + b.Current, a.Total + b.Total);
+
+            public Progress(int current, int total)
+            {
+                Current = current;
+                Total = total;
+            }
+        }
+
         public static List<InGameMapRoomControllerData> RoomControllerData = new();
 
         public static List<InGameMapTilesControllerData> TilesControllerData = new();
@@ -96,6 +113,95 @@ namespace Celeste.Mod.XaphanHelper
         private static List<AchievementData> achievements = new();
 
         public static bool fixedAchievements;
+
+        public static int GetBSideHeartsCount()
+        {
+            int count = 0;
+            if (BSideHearts != null)
+            {
+                foreach (bool heart in BSideHearts)
+                {
+                    if (heart) count++;
+                }
+            }
+            return count;
+        }
+
+        public static int GetYellowHeartsCount(Session session)
+        {
+            if (achievements.Count == 0)
+            {
+                achievements = Achievements.GenerateAchievementsList(session);
+            }
+            int currentYellowHearts = 0;
+            foreach (AchievementData achievement in achievements)
+            {
+                if (achievement.AchievementID.Contains("boss") && achievement.AchievementID.Contains("cm") && session.GetFlag(achievement.Flag))
+                {
+                    currentYellowHearts++;
+                }
+            }
+            return currentYellowHearts;
+        }
+
+        private static Progress GetProgressForAllChapters(int[] current, int[] total)
+        {
+            int c = 0, t = 0;
+            if (current != null && total != null)
+            {
+                for (int i = 0; i < current.Length; i++)
+                {
+                    c += current[i];
+                    t += total[i];
+                }
+            }
+            return new Progress(c, t);
+        }
+
+        private static Progress GetLambertLogsProgress()
+        {
+            int currentTotalLambertLogs = 0;
+
+            foreach (string flag in XaphanModule.ModSaveData.SavedFlags)
+            {
+                if (flag.Contains("Xaphan/0") && (flag.Contains("V-Lore-00") || flag.Contains("V-Lore-01") || flag.Contains("V-Lore-02") || flag.Contains("W-Lore-00") || flag.Contains("W-Lore-01") || flag.Contains("X-Lore-00") || flag.Contains("Y-Lore-00")))
+                {
+                    currentTotalLambertLogs++;
+                }
+            }
+
+            return new Progress(currentTotalLambertLogs, 7);
+        }
+
+        public static Progress StrawberriesProgress => GetProgressForAllChapters(CurrentStrawberries, TotalStrawberries);
+
+        public static Progress AreaStrawberriesProgress(int chapter) => new Progress(CurrentStrawberries[chapter], TotalStrawberries[chapter]);
+
+        public static Progress SubAreaStrawberriesProgress(int chapter, int subArea) => new Progress(CurrentSubAreaStrawberries[chapter][subArea], TotalSubAreaStrawberries[chapter][subArea]);
+
+        public static Progress EnergyTanksProgress => GetProgressForAllChapters(CurrentEnergyTanks, TotalEnergyTanks);
+
+        public static Progress FireRateModulesProgress => GetProgressForAllChapters(CurrentFireRateModules, TotalFireRateModules);
+
+        public static Progress MissilesProgress => GetProgressForAllChapters(CurrentMissiles, TotalMissiles);
+
+        public static Progress SuperMissilesProgress => GetProgressForAllChapters(CurrentSuperMissiles, TotalSuperMissiles);
+
+        public static Progress CassettesProgress => new Progress(cassetteCount, SaveData.Instance.GetLevelSetStatsFor(SaveData.Instance.LevelSet).MaxCassettes);
+
+        public static Progress HeartsProgress => new Progress(heartCount, TotalASideHearts);
+
+        public static Progress UpgradesProgress => new Progress(CurrentUpgrades, TotalUpgrades);
+
+        public static Progress AllItemsProgress => StrawberriesProgress + EnergyTanksProgress + FireRateModulesProgress + MissilesProgress + SuperMissilesProgress + CassettesProgress + HeartsProgress + UpgradesProgress;
+
+        public static Progress TilesProgress => GetProgressForAllChapters(CurrentTiles, TotalTiles);
+
+        public static Progress AreaTilesProgress(int chapter) => new Progress(CurrentTiles[chapter], TotalTiles[chapter]);
+
+        public static Progress SubAreaTilesProgress(int chapter, int subArea) => new Progress(CurrentSubAreaTiles[chapter][subArea], TotalSubAreaTiles[chapter][subArea]);
+
+        public static Progress LambertLogsProgress => GetLambertLogsProgress();
 
         public static void Load()
         {
@@ -478,11 +584,11 @@ namespace Celeste.Mod.XaphanHelper
                 {
                     self.Session.SetFlag("XaphanHelper_StatFlag_Heart");
                 }
-                if (heartCount == TotalASideHearts)
+                if (HeartsProgress.Percentage == 100)
                 {
                     self.Session.SetFlag("XaphanHelper_StatFlag_Hearts");
                 }
-                if (cassetteCount == SaveData.Instance.GetLevelSetStatsFor(SaveData.Instance.LevelSet).MaxCassettes)
+                if (CassettesProgress.Percentage == 100)
                 {
                     self.Session.SetFlag("XaphanHelper_StatFlag_Cassettes");
                 }
@@ -591,35 +697,7 @@ namespace Celeste.Mod.XaphanHelper
                     {
                         // Items
 
-                        int currentTotalStrawberries = 0;
-                        int currentTotalEnergyTanks = 0;
-                        int currentTotalFireRateModules = 0;
-                        int currentTotalMissiles = 0;
-                        int currentTotalSuperMissiles = 0;
-                        int maxTotalStrawberries = 0;
-                        int maxTotalEnergyTanks = 0;
-                        int maxTotalFireRateModules = 0;
-                        int maxTotalMissiles = 0;
-                        int maxTotalSuperMissiles = 0;
-
-                        for (int i = 1; i <= 5; i++)
-                        {
-                            currentTotalStrawberries += CurrentStrawberries[i];
-                            currentTotalEnergyTanks += CurrentEnergyTanks[i];
-                            currentTotalFireRateModules += CurrentFireRateModules[i];
-                            currentTotalMissiles += CurrentMissiles[i];
-                            currentTotalSuperMissiles += CurrentSuperMissiles[i];
-                            maxTotalStrawberries += TotalStrawberries[i];
-                            maxTotalEnergyTanks += TotalEnergyTanks[i];
-                            maxTotalFireRateModules += TotalFireRateModules[i];
-                            maxTotalMissiles += TotalMissiles[i];
-                            maxTotalSuperMissiles += TotalSuperMissiles[i];
-                        }
-
-                        int currentItems = currentTotalStrawberries + currentTotalEnergyTanks + currentTotalFireRateModules + currentTotalMissiles + currentTotalSuperMissiles + cassetteCount + heartCount;
-                        int totalItems = maxTotalStrawberries + maxTotalEnergyTanks + maxTotalFireRateModules + maxTotalMissiles + maxTotalSuperMissiles + SaveData.Instance.GetLevelSetStatsFor(SaveData.Instance.LevelSet).MaxCassettes + TotalASideHearts;
-
-                        if (currentItems == totalItems)
+                        if (AllItemsProgress.Percentage == 100)
                         {
                             self.Session.SetFlag("XaphanHelper_StatFlag_Items");
                         }
@@ -642,42 +720,14 @@ namespace Celeste.Mod.XaphanHelper
                             }
                         }
 
-                        if (achievements.Count == 0)
+                        if (self.Session.GetFlag("XaphanHelper_StatFlag_Heart") || GetYellowHeartsCount(self.Session) > 0)
                         {
-                            achievements = Achievements.GenerateAchievementsList(self.Session);
-                        }
-                        else
-                        {
-                            int currentYellowHearts = 0;
-                            foreach (AchievementData achievement in achievements)
-                            {
-                                if (achievement.AchievementID.Contains("boss") && achievement.AchievementID.Contains("cm"))
-                                {
-                                    if (self.Session.GetFlag(achievement.Flag))
-                                    {
-                                        currentYellowHearts++;
-                                    }
-                                }
-                            }
-                            if (self.Session.GetFlag("XaphanHelper_StatFlag_Heart") || currentYellowHearts > 0)
-                            {
-                                self.Session.SetFlag("XaphanHelper_StatFlag_SoCMHearts");
-                            }
+                            self.Session.SetFlag("XaphanHelper_StatFlag_SoCMHearts");
                         }
 
                         // Big Screens Logs
 
-                        int currentTotalLambertLogs = 0;
-
-                        foreach (string flag in XaphanModule.ModSaveData.SavedFlags)
-                        {
-                            if (flag.Contains("Xaphan/0") && (flag.Contains("V-Lore-00") || flag.Contains("V-Lore-01") || flag.Contains("V-Lore-02") || flag.Contains("W-Lore-00") || flag.Contains("W-Lore-01") || flag.Contains("X-Lore-00") || flag.Contains("Y-Lore-00")))
-                            {
-                                currentTotalLambertLogs++;
-                            }
-                        }
-
-                        if (currentTotalLambertLogs == 7)
+                        if (LambertLogsProgress.Current == LambertLogsProgress.Total)
                         {
                             self.Session.SetFlag("XaphanHelper_StatFlag_LambertLogs");
                         }

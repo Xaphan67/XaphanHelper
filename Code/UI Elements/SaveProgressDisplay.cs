@@ -64,16 +64,16 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
         {
             base.Added(scene);
             Medals = GetCurrentAchievementsMedals().ToString();
-            Items = GetCurrentItemsPercent();
-            Map = GetCurrentMapPercent();
-            Strawberries = GetCurrentStrawberries();
-            Tanks = GetCurrentEnergyTanks();
-            FireRateModules = GetCurrentFireRateModules();
-            MissilesModules = GetCurrentMissilesModules();
-            Cassettes = GetCurrentCassettes();
-            BlueHearts = GetCurrentBlueHearts();
-            RedHearts = GetCurrentRedHearts();
-            YellowHearts = GetCurrentYellowHearts();
+            Items = StatsFlags.AllItemsProgress.Percentage + " %";
+            Map = StatsFlags.TilesProgress.Percentage + " %";
+            Strawberries = StatsFlags.StrawberriesProgress.Current;
+            Tanks = StatsFlags.EnergyTanksProgress.Current;
+            FireRateModules = StatsFlags.FireRateModulesProgress.Current;
+            MissilesModules = StatsFlags.MissilesProgress.Current;
+            Cassettes = StatsFlags.CassettesProgress.Current;
+            BlueHearts = StatsFlags.HeartsProgress.Current;
+            RedHearts = StatsFlags.GetBSideHeartsCount();
+            YellowHearts = StatsFlags.GetYellowHeartsCount(SceneAs<Level>().Session);
         }
 
         public override void Render()
@@ -420,139 +420,6 @@ namespace Celeste.Mod.XaphanHelper.UI_Elements
                 }
             }
             return medals;
-        }
-
-        private string GetCurrentItemsPercent()
-        {
-            int currentItems = 0;
-            int maxItems = 0;
-            foreach (AchievementData achievement in Achievements.GenerateAchievementsList(SceneAs<Level>().Session))
-            {
-                if (achievement.AchievementID == "items")
-                {
-                    currentItems = achievement.CurrentValue;
-                    maxItems = achievement.MaxValue;
-                    break;
-                }
-            }
-            return (currentItems * 100 / maxItems).ToString() + " %";
-        }
-
-        private string GetCurrentMapPercent()
-        {
-            int currentTiles = 0;
-            int maxTiles = 0;
-            foreach (AchievementData achievement in Achievements.GenerateAchievementsList(SceneAs<Level>().Session))
-            {
-                if (achievement.AchievementID == "map")
-                {
-                    currentTiles = achievement.CurrentValue;
-                    maxTiles = achievement.MaxValue;
-                    break;
-                }
-            }
-            return (currentTiles * 100 / maxTiles).ToString() + " %";
-        }
-
-        private int GetCurrentStrawberries()
-        {
-            foreach (AchievementData achievement in Achievements.GenerateAchievementsList(SceneAs<Level>().Session))
-            {
-                if (achievement.AchievementID == "strwb")
-                {
-                    return achievement.CurrentValue;
-                }
-            }
-            return 0;
-        }
-
-        private int GetCurrentEnergyTanks()
-        {
-            foreach (AchievementData achievement in Achievements.GenerateAchievementsList(SceneAs<Level>().Session))
-            {
-                if (achievement.AchievementID == "tank")
-                {
-                    return achievement.CurrentValue;
-                }
-            }
-            return 0;
-        }
-
-        private int GetCurrentFireRateModules()
-        {
-            foreach (AchievementData achievement in Achievements.GenerateAchievementsList(SceneAs<Level>().Session))
-            {
-                if (achievement.AchievementID == "dfrm")
-                {
-                    return achievement.CurrentValue;
-                }
-            }
-            return 0;
-        }
-
-        private int GetCurrentMissilesModules()
-        {
-            foreach (AchievementData achievement in Achievements.GenerateAchievementsList(SceneAs<Level>().Session))
-            {
-                if (achievement.AchievementID == "dmiss")
-                {
-                    return achievement.CurrentValue;
-                }
-            }
-            return 0;
-        }
-
-        private int GetCurrentCassettes()
-        {
-            foreach (AchievementData achievement in Achievements.GenerateAchievementsList(SceneAs<Level>().Session))
-            {
-                if (achievement.AchievementID == "cass")
-                {
-                    return achievement.CurrentValue;
-                }
-            }
-            return 0;
-        }
-
-        private int GetCurrentBlueHearts()
-        {
-            foreach (AchievementData achievement in Achievements.GenerateAchievementsList(SceneAs<Level>().Session))
-            {
-                if (achievement.AchievementID == "heart")
-                {
-                    return achievement.CurrentValue;
-                }
-            }
-            return 0;
-        }
-
-        private int GetCurrentRedHearts()
-        {
-            int currentHearts = 0;
-            foreach (bool heart in StatsFlags.BSideHearts)
-            {
-                if (heart)
-                {
-                    currentHearts++;
-                }
-            }
-            return currentHearts;
-        }
-
-        private int GetCurrentYellowHearts()
-        {
-            int currentHearts = 0;
-            foreach (AchievementData achievement in Achievements.GenerateAchievementsList(SceneAs<Level>().Session))
-            {
-                if (achievement.AchievementID.Contains("boss") && achievement.AchievementID.Contains("cm"))
-                {
-                    if (SceneAs<Level>().Session.GetFlag(achievement.Flag))
-                    {
-                        currentHearts++;
-                    }
-                }
-            }
-            return currentHearts;
         }
 
         private string GetCurrentGems()

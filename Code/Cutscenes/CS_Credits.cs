@@ -268,42 +268,11 @@ namespace Celeste.Mod.XaphanHelper.Cutscenes
             if (!FromTitleScreen)
             {
                 StatsFlags.GetStats(level.Session);
-                int currentTotalStrawberries = 0;
-                int currentTotalEnergyTanks = 0;
-                int currentTotalFireRateModules = 0;
-                int currentTotalMissiles = 0;
-                int currentTotalSuperMissiles = 0;
-                int maxTotalStrawberries = 0;
-                int maxTotalEnergyTanks = 0;
-                int maxTotalFireRateModules = 0;
-                int maxTotalMissiles = 0;
-                int maxTotalSuperMissiles = 0;
-
-                for (int i = 1; i <= (XaphanModule.SoCMVersion >= new Version(3, 0, 0) ? 5 : 2); i++)
-                {
-                    currentTotalStrawberries += StatsFlags.CurrentStrawberries[i];
-                    currentTotalEnergyTanks += StatsFlags.CurrentEnergyTanks[i];
-                    currentTotalFireRateModules += StatsFlags.CurrentFireRateModules[i];
-                    currentTotalMissiles += StatsFlags.CurrentMissiles[i];
-                    currentTotalSuperMissiles += StatsFlags.CurrentSuperMissiles[i];
-                    maxTotalStrawberries += StatsFlags.TotalStrawberries[i];
-                    maxTotalEnergyTanks += StatsFlags.TotalEnergyTanks[i];
-                    maxTotalFireRateModules += StatsFlags.TotalFireRateModules[i];
-                    maxTotalMissiles += StatsFlags.TotalMissiles[i];
-                    maxTotalSuperMissiles += StatsFlags.TotalSuperMissiles[i];
-                }
-
-                int currentTotalCassettes = StatsFlags.cassetteCount;
-                int currentTotalASideHearts = StatsFlags.heartCount;
-                int maxTotalCassettes = SaveData.Instance.GetLevelSetStatsFor(SaveData.Instance.LevelSet).MaxCassettes;
-                int maxTotalASideHearts = StatsFlags.TotalASideHearts;
                 TimeSpan timespan = TimeSpan.FromTicks(XaphanModule.ModSaveData.SavedTime.ContainsKey(SaveData.Instance.CurrentSession.Area.LevelSet) ? XaphanModule.ModSaveData.SavedTime[SaveData.Instance.CurrentSession.Area.LevelSet] : 0L);
                 string gameTime = ((int)timespan.TotalHours).ToString() + timespan.ToString("\\:mm\\:ss\\.fff");
                 float timeWidth = SpeedrunTimerDisplay.GetTimeWidth(gameTime);
                 TimeDisplay totaltime = new(gameTime, 960 - timeWidth / 2, Engine.Height / 2 + 146);
-                int TotalItemsCollected = currentTotalStrawberries + currentTotalEnergyTanks + currentTotalFireRateModules + currentTotalMissiles + currentTotalSuperMissiles + currentTotalCassettes + currentTotalASideHearts + StatsFlags.CurrentUpgrades;
-                int TotalItems = maxTotalStrawberries + maxTotalEnergyTanks + maxTotalFireRateModules + maxTotalMissiles + maxTotalSuperMissiles + maxTotalCassettes + maxTotalASideHearts + StatsFlags.TotalUpgrades;
-                double ItemPercentage = Math.Truncate(TotalItemsCollected * 100f / TotalItems);
+                double ItemPercentage = StatsFlags.AllItemsProgress.Percentage;
                 if (!Skipped)
                 {
                     Scene.Add(endTextA = new IntroText("Xaphan_0_Credits_ClearTime", "Middle", Engine.Height / 2 + 35, Color.DarkGreen, 1f, outline: true)
