@@ -1,3 +1,6 @@
+Version 1.0.83 :
+- Fixed a crash when neutral droping a bomb, then holding it back with the Use equipped ability in bag slot button until it explodes
+
 Version 1.0.82 :
 - Fixed a bug allowing Custom Crystals to give the player more dashes than their current maximum dashes
 - Fixed a bug preventing players to neutral drop some holdables entities after fast falling

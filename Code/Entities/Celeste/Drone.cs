@@ -282,9 +282,12 @@ namespace Celeste.Mod.XaphanHelper.Entities
 
         private static void OnPlayerUpdate(On.Celeste.Player.orig_Update orig, Player self)
         {
-            if (self.Holding != null && self.Holding.Entity.GetType() == typeof(Drone) && !self.Scene.CollideCheck<Platform>(self.BottomCenter))
+            if (self.Holding?.Entity != null)
             {
-                PlayerHoldCannotDuck.SetValue(self, true);
+                if (self.Holding.Entity.GetType() == typeof(Drone) && !self.Scene.CollideCheck<Platform>(self.BottomCenter))
+                {
+                    PlayerHoldCannotDuck.SetValue(self, true);
+                }
             }
             orig(self);
         }
