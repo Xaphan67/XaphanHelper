@@ -567,5 +567,11 @@ namespace Celeste.Mod.XaphanHelper
                 Engine.Commands.Log("You are not currently in a campaign, or this campaign do not use a Merge Chapter Controller. Aborting...");
             }
         }
+
+        [Command("socm_title_screen", "Enable or disable the Title Screen in The Secret of Celeste Mountain")]
+        public static void Cmd_SoCM_Title_Screen(bool state = true)
+        {
+            XaphanModule.SoCMEnableTitleScreen = state;
+        }
     }
 }

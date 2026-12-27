@@ -90,6 +90,8 @@ namespace Celeste.Mod.XaphanHelper
 
         public static bool SoCMTitleFromGame = false;
 
+        public static bool SoCMEnableTitleScreen = true;
+
         public static bool onSlope;
 
         public static int onSlopeDir;
@@ -3791,8 +3793,9 @@ namespace Celeste.Mod.XaphanHelper
                 }
 
                 // Skip Title Screen when going back to prologue if player entered the a level without triggering the Title Screen first (ex: After a crash)
+                // Or if Title Screen is deactivated via debug
 
-                if (self.Session.Level != "A-00" && self.Session.Level != "Intro")
+                if ((self.Session.Level != "A-00" && self.Session.Level != "Intro") || !SoCMEnableTitleScreen)
                 {
                     SkipSoCMIntro = startedGame = true;
                 }

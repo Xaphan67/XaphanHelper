@@ -1,4 +1,5 @@
 Version 1.0.83 :
+- Added a debug command : socm_title_screen
 - Fixed a crash when neutral droping a bomb, then holding it back with the Use equipped ability in bag slot button until it explodes
 - Fixed a crash when a holdable currently holded by the player was set to null
 
